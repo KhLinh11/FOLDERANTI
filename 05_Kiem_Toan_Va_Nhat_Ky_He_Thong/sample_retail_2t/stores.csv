@@ -1,0 +1,31 @@
+store_id,store_name,region,city,store_format,area_sqm,staff_count
+ST001,Cửa hàng Bán lẻ 01,Miền Nam,TP.HCM,Siêu thị Mini,62,11
+ST002,Cửa hàng Bán lẻ 02,Miền Bắc,Hải Phòng,Cửa hàng Tiện lợi,172,7
+ST003,Cửa hàng Bán lẻ 03,Miền Trung,Đà Nẵng,Cửa hàng Chuyên doanh,129,12
+ST004,Cửa hàng Bán lẻ 04,Miền Nam,TP.HCM,Siêu thị Mini,61,10
+ST005,Cửa hàng Bán lẻ 05,Miền Bắc,Hà Nội,cửa hàng tiện lợi,84,4
+ST006,Cửa hàng Bán lẻ 06,Miền Trung,Khánh Hòa,Cửa hàng Chuyên doanh,147,13
+ST007,Cửa hàng Bán lẻ 07,Miền Nam,TP.HCM,Siêu thị Mini,188,11
+ST008,Cửa hàng Bán lẻ 08,Miền Bắc,Hải Phòng,Cửa hàng Tiện lợi,184,11
+ST009,Cửa hàng Bán lẻ 09,Miền Trung,Đà Nẵng,Cửa hàng Chuyên doanh,145,4
+ST010,Cửa hàng Bán lẻ 10,Miền Nam,TP.HCM,Siêu thị Mini,208,7
+ST011,Cửa hàng Bán lẻ 11,Miền Bắc,Hà Nội,Cửa hàng Tiện lợi,142,7
+ST012,Cửa hàng Bán lẻ 12,Miền Trung,Khánh Hòa,Cửa hàng Chuyên doanh,80,13
+ST013,Cửa hàng Bán lẻ 13,Miền Nam,TP.HCM,Siêu thị Mini,197,10
+ST014,Cửa hàng Bán lẻ 14,Miền Bắc,Hải Phòng,Cửa hàng Tiện lợi,123,12
+ST015,Cửa hàng Bán lẻ 15,Miền Trung,Đà Nẵng,Cửa hàng Chuyên doanh,151,7
+ST016,Cửa hàng Bán lẻ 16,Miền Nam,TP.HCM,Siêu thị Mini,132,5
+ST017,Cửa hàng Bán lẻ 17,Miền Bắc,Hà Nội,Cửa hàng Tiện lợi,62,9
+ST018,Cửa hàng Bán lẻ 18,Miền Trung,Khánh Hòa,Cửa hàng Chuyên doanh,218,3
+ST019,Cửa hàng Bán lẻ 19,Miền Nam,TP.HCM,siêu thị mini,212,12
+ST020,Cửa hàng Bán lẻ 20,Miền Bắc,Hải Phòng,Cửa hàng Tiện lợi,98,9
+ST021,Cửa hàng Bán lẻ 21,Miền Trung,Đà Nẵng,Cửa hàng Chuyên doanh,77,11
+ST022,Cửa hàng Bán lẻ 22,Miền Nam,TP.HCM,Siêu thị Mini,181,6
+ST023,Cửa hàng Bán lẻ 23,Miền Bắc,Hà Nội,Cửa hàng Tiện lợi,58,13
+ST024,Cửa hàng Bán lẻ 24,Miền Trung,Khánh Hòa,Cửa hàng Chuyên doanh,131,12
+ST025,Cửa hàng Bán lẻ 25,Miền Nam,TP.HCM,Siêu thị Mini,177,11
+ST026,Cửa hàng Bán lẻ 26,Miền Bắc,Hải Phòng,Cửa hàng Tiện lợi,193,5
+ST027,Cửa hàng Bán lẻ 27,Miền Trung,Đà Nẵng,Cửa hàng Chuyên doanh,115,8
+ST028,Cửa hàng Bán lẻ 28,Miền Nam,TP.HCM,Siêu thị Mini,142,3
+ST029,Cửa hàng Bán lẻ 29,Miền Bắc,Hà Nội,Cửa hàng Tiện lợi,151,4
+ST030,Cửa hàng Bán lẻ 30,Miền Trung,Khánh Hòa,Cửa hàng Chuyên doanh,189,10

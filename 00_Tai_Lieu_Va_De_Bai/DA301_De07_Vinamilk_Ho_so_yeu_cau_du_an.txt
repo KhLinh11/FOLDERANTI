@@ -1,0 +1,370 @@
+CÔNG TY CỔ PHẦN SỮA VIỆT NAM (VINAMILK)
+Khối Bán hàng Kênh Truyền thống
+HỒ SƠ YÊU CẦU DỰ ÁN PHÂN TÍCH DỮ LIỆU
+Đến đúng cửa hàng, đúng lúc, đúng chương trình:
+phân tích hiệu quả viếng thăm, nhà phân phối và chương trình trưng bày tại kênh bán lẻ truyền thống, với sự hỗ trợ của AI Agent
+1. Thư gửi các đội phân tích
+Kính gửi các đội phân tích,
+Kênh bán lẻ truyền thống, gồm hàng chục nghìn tiệm tạp hóa, cửa hàng mẹ và bé, quán giải khát, căn tin trường học, vẫn là nơi phần lớn người tiêu dùng mua sữa mỗi ngày. Chúng tôi đầu tư lớn vào đội ngũ nhân viên bán hàng, nhà phân phối và các chương trình hỗ trợ cửa hàng, nhưng không chắc đồng tiền nào đang thật sự sinh lời.
+Báo cáo hiện nay cho thấy cửa hàng tham gia chương trình trưng bày bán nhiều hơn hẳn, và mọi nhà phân phối đều nói đã viếng thăm đủ. Tuy vậy doanh số một số khu vực đứng yên, một số nhà phân phối có tháng giảm bất thường, và chúng tôi nghi ngờ có cửa hàng được hai nơi cùng chăm sóc.
+Chúng tôi trích xuất cho đội phân tích dữ liệu hai năm 2024–2025 của 12 nhà phân phối thí điểm với khoảng 15.000 cửa hàng: viếng thăm, đơn hàng, tồn kho nhà phân phối và chương trình thương mại. Chúng tôi cần đội phân nhóm cửa hàng, đánh giá đúng hiệu quả chương trình trưng bày, đề xuất tần suất viếng thăm hợp lý và trao cho đội giám sát bán hàng một trợ lý AI hỏi đáp trên dữ liệu.
+Chúng tôi đánh giá cao những đội dám nói điều không dễ nghe, miễn là có bằng chứng. Chúng tôi cũng sẽ hỏi rất kỹ về phương pháp: một con số đẹp mà không giải thích được cách tạo ra sẽ không được dùng để ra quyết định.
+Trân trọng,
+Lê Hoàng Khôi
+Giám đốc Khối Bán hàng Kênh Truyền thống (nhân vật giả định)
+2. Bối cảnh doanh nghiệp và thị trường
+Vinamilk là doanh nghiệp sữa hàng đầu Việt Nam với danh mục sữa nước, sữa chua, sữa bột, sữa đặc, sữa hạt và nước giải khát, phân phối qua kênh truyền thống, kênh hiện đại và thương mại điện tử. Kênh truyền thống vận hành qua mạng lưới nhà phân phối và nhân viên bán hàng viếng thăm cửa hàng theo tuyến.
+Bộ dữ liệu công ty cung cấp chỉ phản ánh hoạt động bên trong. Đội tự nghiên cứu bối cảnh thị trường từ nguồn công khai, ghi nguồn đầy đủ và tự kiểm chứng các con số. Những điểm tối thiểu cần làm rõ:
+•	Quy mô thị trường sữa và sản phẩm từ sữa tại Việt Nam, tỷ trọng kênh truyền thống so với kênh hiện đại (có năm, có nguồn).
+•	Kết quả kinh doanh công bố gần nhất của Vinamilk: doanh thu nội địa, số điểm bán lẻ, định hướng kênh phân phối.
+•	Hai đối thủ mà đội chọn để so sánh về danh mục sản phẩm, mạng lưới phân phối và hoạt động hỗ trợ điểm bán.
+•	Ít nhất 3 ví dụ về ứng dụng phân tích dữ liệu trong quản lý bán hàng hiện trường (route-to-market, phân bổ chi phí thương mại) và giới hạn của chúng.
+3. Những điều chúng tôi đang nghe thấy
+Dưới đây là ý kiến của một số trưởng bộ phận trong buổi họp khởi động. Ban Giám đốc chưa chắc những nhận định này đúng. Đội phân tích cần kiểm chứng bằng dữ liệu, không mặc nhiên chấp nhận.
+4. Các câu hỏi kinh doanh cần trả lời
+Báo cáo cuối cùng phải trả lời trực tiếp từng câu hỏi dưới đây. Mỗi câu trả lời gồm: kết luận, bằng chứng (số liệu, biểu đồ, kiểm định), mức độ chắc chắn và giới hạn của kết luận.
+5. Mục tiêu dự án
+1.	Làm sạch, nối và làm giàu bộ dữ liệu hơn 3.800.000 dòng công ty cung cấp thành một mô hình dữ liệu tin cậy, có ghi chép đầy đủ, tái lập được.
+2.	Đánh giá hiệu quả chương trình thương mại có nhóm đối chứng, loại bỏ thiên lệch chọn cửa hàng.
+3.	Phân nhóm cửa hàng và đề xuất tần suất viếng thăm dựa trên doanh số mất đi khi thiếu viếng thăm.
+4.	Phân tích để trả lời 8 câu hỏi kinh doanh, phân biệt rõ tương quan với nhân quả, và nêu giới hạn của dữ liệu.
+5.	Trao cho đội quản lý một dashboard theo dõi và một AI Agent trợ lý phân tích trả lời câu hỏi dựa trên dữ liệu, biết từ chối khi không có dữ liệu.
+6.	Mô tả toàn bộ luồng xử lý của giải pháp để bộ phận IT có thể vận hành định kỳ sau dự án.
+7.	Đưa ra đề xuất hành động có ưu tiên, có chỉ số đo lường và có ước tính tác động.
+6. Dữ liệu dự án
+6.1. Dữ liệu công ty cung cấp
+Thư mục datasets/ gồm 9 tệp CSV (mã hóa UTF-8), dữ liệu từ 01/01/2024 đến 31/12/2025 của 12 nhà phân phối thí điểm, tổng cộng 3.836.789 dòng dữ liệu (không tính dòng tiêu đề).
+6.2. Ghi chú của bộ phận IT
+•	Đơn hàng được nhân viên ghi nhận trong lần viếng thăm; mỗi lần viếng thăm có tối đa một đơn hàng. Nối đơn hàng với viếng thăm bằng visit_id.
+•	Tần suất viếng thăm kế hoạch: 'Hằng tuần' hoặc '2 tuần/lần'. Tuần làm việc từ thứ Hai đến thứ Bảy.
+•	Một cửa hàng ngoài đời có thể có nhiều mã trong hệ thống nếu được tạo bởi nhiều nhà phân phối.
+•	Cửa hàng tham gia chương trình do nhân viên bán hàng đề xuất hoặc giám sát chọn, không ngẫu nhiên.
+•	Khi nhà phân phối hết hàng, dòng sản phẩm đó không được ghi vào đơn (đơn hàng không thể hiện nhu cầu bị mất).
+•	Dữ liệu được trích xuất nguyên trạng, chưa qua làm sạch. Bộ phận IT biết có lỗi nhưng chưa thống kê hết; đội phân tích có trách nhiệm tự phát hiện, định lượng và xử lý.
+•	Các mã định danh cá nhân (khách hàng, nhân viên) đã được thay bằng mã ẩn danh. Không cố gắng khôi phục danh tính.
+6.3. Dữ liệu bên ngoài đội phải bổ sung
+Để trả lời đầy đủ các câu hỏi, đội tự thu thập thêm từ nguồn công khai và ghi nguồn cho từng dòng:
+7. Phạm vi công việc và hướng dẫn thực hiện
+Dự án gồm 8 hạng mục công việc. Mỗi hạng mục mô tả mục đích, yêu cầu, hướng dẫn thực hiện, đầu ra và tiêu chí nghiệm thu. Đội được tự chọn công cụ. Doanh nghiệp đánh giá kết quả và phương pháp, không đánh giá việc dùng công cụ gì.
+Hạng mục A. Hiểu bài toán và lập kế hoạch phân tích
+Mục đích. Chuyển 8 câu hỏi kinh doanh thành một kế hoạch phân tích có thể kiểm chứng, trước khi chạm vào dữ liệu.
+Yêu cầu.
+•	Nghiên cứu thị trường theo Mục 2, có trích nguồn.
+•	Với mỗi câu hỏi Q1–Q8: nêu giả thuyết, chỉ số đo, dữ liệu cần, phương pháp phân tích dự kiến và cách nhận biết giả thuyết sai.
+•	Định nghĩa chính xác mọi chỉ số sẽ dùng (công thức, đơn vị, cách xử lý trường hợp thiếu).
+•	Định nghĩa rõ: viếng thăm đạt kế hoạch, tải tuyến, cửa hàng hoạt động, doanh số mất do thiếu viếng thăm, hiệu quả chương trình (tăng thêm so với đối chứng).
+Hướng dẫn thực hiện.
+1.	Tìm hiểu mô hình bán hàng kênh truyền thống: nhà sản xuất, nhà phân phối, nhân viên bán hàng, tuyến viếng thăm, cửa hàng, người tiêu dùng.
+2.	Vẽ sơ đồ các yếu tố ảnh hưởng doanh số một cửa hàng: quy mô, viếng thăm, tồn kho nhà phân phối, chương trình, mùa vụ.
+3.	Xác định các biến gây nhiễu khi đánh giá chương trình: cửa hàng được chọn thường lớn hơn, khu vực khác nhau, thời điểm tham gia khác nhau.
+4.	Viết bảng kế hoạch phân tích: Câu hỏi → Giả thuyết → Chỉ số → Dữ liệu → Phương pháp → Kết quả nào sẽ bác bỏ giả thuyết.
+5.	Dùng AI để phản biện kế hoạch (yêu cầu AI tìm lỗ hổng), sau đó tự quyết định giữ hay sửa và ghi lý do.
+Đầu ra.
+•	Bản kế hoạch phân tích (3–5 trang) kèm bảng định nghĩa chỉ số.
+•	Tóm tắt nghiên cứu thị trường và lý do chọn đối thủ, chuẩn so sánh.
+Hạng mục B. Khám phá, tích hợp và làm giàu dữ liệu
+Mục đích. Hiểu cấu trúc, ý nghĩa và giới hạn của từng nguồn dữ liệu; nối chúng thành một mô hình thống nhất và bổ sung dữ liệu bên ngoài.
+Yêu cầu.
+•	Hồ sơ hóa (profiling) cả 9 tệp: số dòng, kiểu dữ liệu, tỉ lệ thiếu, số giá trị khác nhau, phạm vi giá trị, phân phối của các cột chính.
+•	Xác định khóa của từng bảng và quan hệ giữa các bảng; kiểm tra bao nhiêu bản ghi không nối được và vì sao.
+•	Bổ sung dữ liệu bên ngoài theo Mục 6.3 và nối được vào mô hình.
+•	Đội có thể dùng bất kỳ công cụ nào phù hợp với dữ liệu hơn 1 triệu dòng (Excel thông thường không mở hết được tệp order_lines.csv). Đội phải giải thích lựa chọn công cụ.
+Hướng dẫn thực hiện.
+1.	Đọc mục 6.2 và tự đặt các câu hỏi về dữ liệu: mỗi dòng là gì, đơn vị là gì, giá trị nào là bất thường.
+2.	Hồ sơ hóa từng tệp. Có thể nhờ AI viết mã hoặc truy vấn, nhưng phải tự đọc kết quả và ghi nhận xét.
+3.	Dựng lại kế hoạch viếng thăm từng tuần của mỗi cửa hàng, so với viếng thăm thực tế.
+4.	Đối chiếu đơn hàng với viếng thăm và tồn kho nhà phân phối; kiểm tra doanh số giảm có trùng với ngày hết hàng không.
+5.	Tìm cửa hàng có thể trùng: cùng tọa độ hoặc rất gần, tên và địa chỉ gần giống, khác nhà phân phối.
+6.	Vẽ sơ đồ quan hệ giữa các bảng (ERD), bao gồm bảng bổ sung.
+Đầu ra.
+•	Báo cáo khám phá dữ liệu: hồ sơ từng tệp, các phát hiện ban đầu về chất lượng.
+•	ERD và từ điển dữ liệu đầy đủ (kể cả cột mới tạo).
+•	Dữ liệu bên ngoài kèm nguồn và ngày thu thập.
+Hạng mục C. Làm sạch, kiểm tra chất lượng và mô hình hóa dữ liệu
+Mục đích. Đảm bảo dữ liệu đủ tin cậy để phân tích và mọi phép biến đổi đều được ghi lại.
+Yêu cầu.
+•	Đánh giá chất lượng dữ liệu theo các chiều: đầy đủ, trùng lặp, hợp lệ, nhất quán, kịp thời.
+•	Phát hiện và xử lý toàn bộ các loại lỗi có trong dữ liệu (bộ phận IT không cung cấp danh sách lỗi).
+•	Xử lý viếng thăm và đơn hàng trùng, ngày nhiều định dạng, thời lượng sai đơn vị, số lượng âm, đơn giá thừa số 0, tọa độ (0,0), loại cửa hàng viết không thống nhất.
+•	Tạo bảng phân tích cấp cửa hàng × tuần có: kế hoạch, viếng thăm thực tế, doanh số theo ngành hàng, tham gia chương trình, hết hàng tại nhà phân phối.
+Hướng dẫn thực hiện.
+1.	Từ báo cáo khám phá ở Hạng mục B, lập danh sách lỗi theo bảng và theo cột.
+2.	Lập danh sách quy tắc làm sạch. Mỗi quy tắc ghi: vấn đề, ví dụ, cách xử lý, số dòng bị ảnh hưởng.
+3.	Quyết định cách gộp các mã cửa hàng trùng: tiêu chí khoảng cách, so khớp tên, địa chỉ; ghi rõ ngưỡng và số cặp tìm được.
+4.	Chuẩn hóa ngày về một định dạng; quyết định cách xử lý dòng số lượng âm (trả hàng).
+5.	Kiểm tra lại sau khi làm sạch: tổng số dòng trước và sau, mọi khóa ngoại đều nối được.
+Đầu ra.
+•	Báo cáo chất lượng dữ liệu trước và sau làm sạch.
+•	Bảng quy tắc làm sạch và bộ dữ liệu sạch.
+Hạng mục D. Đánh giá chương trình có đối chứng, phân nhóm cửa hàng và tối ưu tần suất viếng thăm
+Mục đích. Trả lời đúng câu hỏi 'chương trình nào sinh lời, cửa hàng nào cần viếng thăm bao nhiêu' bằng phương pháp loại bỏ được thiên lệch. Đây là hạng mục trọng tâm của dự án.
+Yêu cầu.
+•	Đánh giá chương trình trưng bày 2025 bằng so sánh trước – sau có nhóm đối chứng (DiD) kết hợp ghép cặp theo doanh số 2024, loại, hạng, khu vực, nhà phân phối.
+•	Kiểm tra cân bằng sau ghép cặp: chênh lệch chuẩn hóa (SMD) < 0,1 cho mọi biến ghép; kiểm tra xu hướng song song trong 2024.
+•	Chạy kiểm định giả (placebo): giả định chương trình bắt đầu 01/07/2024 trên dữ liệu 2024; kết quả phải gần 0 và không có ý nghĩa thống kê.
+•	Báo cáo hiệu quả kèm khoảng tin cậy 95%, tách thành thị và nông thôn, và so sánh với kết quả so sánh ngây thơ.
+•	Phân nhóm cửa hàng (ít nhất 2 phương pháp), kiểm tra độ ổn định khi chạy lại trên mẫu bootstrap; mô tả nhóm bằng số liệu.
+•	Ước lượng đường cong doanh số theo khoảng cách giữa hai lần viếng thăm cho từng nhóm cửa hàng và dùng nó đề xuất tần suất viếng thăm.
+Hướng dẫn thực hiện.
+1.	Tạo bảng cửa hàng có đặc trưng trước chương trình (2024): doanh số, số đơn, cơ cấu ngành hàng, tỷ lệ viếng thăm đạt.
+2.	Ghép cặp (propensity score hoặc ghép chính xác theo nhóm), kiểm tra SMD trước và sau ghép.
+3.	Tính DiD theo tháng; vẽ biểu đồ sự kiện (event study) để xem xu hướng trước và sau tham gia.
+4.	Chạy placebo; nếu placebo cho kết quả khác 0 rõ rệt, xem lại cách ghép cặp.
+5.	Đánh giá chương trình tích lũy doanh số 2024 tương tự, chú ý giai đoạn sau khi kết thúc chương trình.
+6.	Phân nhóm cửa hàng; với mỗi nhóm, ước lượng doanh số mỗi lần viếng thăm theo số tuần kể từ lần viếng thăm trước.
+7.	Mô phỏng phân bổ lại tuyến: chuyển viếng thăm từ nhóm ít nhạy cảm sang nhóm nhạy cảm, trong giới hạn năng lực mỗi nhân viên.
+Đầu ra.
+•	Báo cáo đánh giá hai chương trình: hiệu quả, khoảng tin cậy, kiểm tra cân bằng, placebo.
+•	Bảng phân nhóm cửa hàng và độ ổn định.
+•	Đề xuất tần suất viếng thăm theo nhóm và mô phỏng tác động.
+Hạng mục E. Phân tích và chẩn đoán
+Mục đích. Trả lời 8 câu hỏi kinh doanh bằng bằng chứng, phân biệt rõ điều dữ liệu chứng minh được và điều chỉ là gợi ý.
+Yêu cầu.
+•	Mỗi câu hỏi có kết luận, bằng chứng, mức độ chắc chắn và giới hạn.
+•	Dùng ít nhất 3 kiểm định hoặc mô hình thống kê phù hợp, nêu rõ giả định và cách đọc kết quả.
+•	Khi so sánh giữa các nhóm có quy mô khác nhau, phải xử lý vấn đề cỡ mẫu nhỏ (khoảng tin cậy, hiệu chỉnh), không xếp hạng bằng số thô.
+•	So sánh nhân viên, nhà phân phối phải tính đến tải tuyến, địa bàn và cơ cấu cửa hàng.
+•	Mọi ước tính doanh số mất đi phải nêu giả định và khoảng không chắc chắn.
+Hướng dẫn thực hiện.
+1.	Bắt đầu bằng phân tích mô tả theo thời gian, khu vực và nhóm chính. Nhận xét hình dạng phân phối và ý nghĩa của nó.
+2.	Q1: phân tích doanh số theo nhà phân phối, khu vực, loại cửa hàng, ngành hàng, tháng; tách mùa vụ.
+3.	Q2: dùng kết quả phân nhóm ở Hạng mục D.
+4.	Q3: viết mỗi nhận định thành một giả thuyết đo được, chọn phép kiểm phù hợp, kết luận ủng hộ, bác bỏ hay chưa đủ dữ liệu.
+5.	Q4: tính tỷ lệ viếng thăm đạt theo nhân viên, quan hệ với tải tuyến và km tuyến; ước tính doanh số mất do thiếu viếng thăm.
+6.	Q5: dùng kết quả Hạng mục D.
+7.	Q6: nối tồn kho với doanh số theo nhà phân phối × ngành hàng × tháng; trình bày danh sách cặp cửa hàng trùng và tác động.
+8.	Q7: so sánh doanh số nhóm tham gia trong và sau chương trình tích lũy, có đối chứng.
+9.	Q8: tổng hợp đề xuất; ước tính doanh số tăng thêm và chi phí (nhân viên, chương trình).
+10.	Với mỗi phát hiện quan trọng, nêu cách đội đã loại trừ các giải thích khác (mùa vụ, quy mô, cơ cấu).
+Đầu ra.
+•	Báo cáo phân tích và chẩn đoán (khoảng 15–25 trang), cấu trúc theo Q1–Q8.
+•	Phụ lục phương pháp: mô tả từng phép tính, kiểm định, giả định và cách kiểm chứng kết quả do AI tính.
+Hạng mục F. Dashboard hiệu quả bán hàng kênh truyền thống
+Mục đích. Cho giám sát bán hàng và quản lý nhà phân phối theo dõi viếng thăm, doanh số, tồn kho và chương trình hằng tuần.
+Yêu cầu.
+•	Tối thiểu 3 trang: Viếng thăm kế hoạch – thực tế theo nhân viên; Doanh số và hết hàng theo nhà phân phối; Hiệu quả chương trình (theo kết quả có đối chứng).
+•	Có bộ lọc theo thời gian và các chiều phân tích chính; có khu vực thể hiện độ tin cậy của dữ liệu và mô hình.
+Hướng dẫn thực hiện.
+1.	Phỏng vấn giả định: mỗi trang trả lời câu hỏi của người dùng nào, họ ra quyết định gì từ trang đó.
+2.	Phác thảo bố cục trên giấy trước, sau đó dựng dashboard bằng công cụ đội chọn.
+3.	Đối chiếu ít nhất 5 con số trên dashboard với kết quả tính ở Hạng mục E.
+4.	Cho một người ngoài đội dùng thử 10 phút, ghi lại chỗ họ bị nhầm và chỉnh sửa.
+Đầu ra.
+•	Dashboard chạy được (tệp hoặc đường dẫn) và tài liệu hướng dẫn sử dụng 1–2 trang.
+Hạng mục G. AI Agent “Trợ lý Giám sát Bán hàng”
+Mục đích. Cho giám sát bán hàng và quản lý nhà phân phối đặt câu hỏi bằng tiếng Việt và nhận câu trả lời dựa trên dữ liệu của dự án, kèm bằng chứng.
+Yêu cầu.
+•	Agent trả lời được ít nhất 4 loại câu hỏi: tra cứu số liệu (doanh số, viếng thăm, tồn kho), so sánh nhân viên, nhà phân phối hoặc giai đoạn, xem hiệu quả chương trình theo kết quả đã đánh giá, và gợi ý tần suất viếng thăm cho một cửa hàng.
+•	Mỗi câu trả lời phải dẫn chứng (con số kèm phạm vi dữ liệu, hoặc trích bản ghi gốc).
+•	Agent phải từ chối hoặc nói rõ không đủ dữ liệu khi câu hỏi nằm ngoài phạm vi (ví dụ thông tin cá nhân chủ cửa hàng, đánh giá cá nhân nhân viên để kỷ luật, điều khoản hợp đồng nhà phân phối).
+•	Câu hỏi về con số phải được trả lời bằng phép tính trên dữ liệu (qua công cụ, bảng tính hoặc truy vấn), không để mô hình ngôn ngữ tự ước lượng.
+Hướng dẫn thực hiện.
+1.	Viết tài liệu thiết kế: người dùng, nhiệm vụ, dữ liệu agent được truy cập, công cụ, hướng dẫn hệ thống (system prompt), giới hạn.
+2.	Xây agent trên nền tảng đội chọn. Tách rõ phần tra cứu số liệu và phần diễn giải bằng văn bản.
+3.	Xây bộ kiểm thử 30 câu hỏi có đáp án đúng do đội tự tính trước: 15 câu số liệu, 6 câu so sánh, 4 câu diễn giải hoặc đề xuất, 5 câu “bẫy” nằm ngoài phạm vi.
+4.	Chạy kiểm thử, chấm từng câu (đúng, sai, bịa), sửa agent và chạy lại. Lưu kết quả của cả hai lần.
+5.	Ghi lại 3 lỗi đáng chú ý nhất của agent, nguyên nhân và cách khắc phục.
+Đầu ra.
+•	Agent chạy được và video demo tối đa 5 phút.
+•	Tài liệu thiết kế, bộ kiểm thử và bảng kết quả kiểm thử.
+Hạng mục H. Sơ đồ luồng xử lý giải pháp, đề xuất và trình bày
+Mục đích. Mô tả giải pháp đủ rõ để bộ phận IT vận hành lại, và thuyết phục Ban Giám đốc hành động.
+Yêu cầu.
+•	Bộ sơ đồ luồng xử lý gồm tối thiểu: (1) luồng dữ liệu từ hệ thống nguồn đến dashboard; (2) flowchart quy trình hằng tuần: lập tuyến, viếng thăm, ghi đơn, kiểm tra tồn kho nhà phân phối, báo cáo, có nhánh lỗi dữ liệu và nhánh chuyển người kiểm tra; (3) flowchart xử lý một câu hỏi của AI Agent, có nhánh từ chối; (4) sơ đồ swimlane quy trình vận hành định kỳ: từ cảnh báo hết hàng tại nhà phân phối, giám sát xử lý, nhân viên điều chỉnh tuyến, cửa hàng đặt hàng, đến đo lại doanh số.
+•	Mô phỏng ít nhất 2 kịch bản đi qua sơ đồ bằng dữ liệu thật của dự án: 1 kịch bản bình thường, 1 kịch bản ngoại lệ.
+•	Báo cáo đề xuất: tối đa 5 đề xuất có ưu tiên, mỗi đề xuất có vấn đề, bằng chứng, hành động, người chịu trách nhiệm, KPI, cách kiểm chứng tác động (ví dụ thử nghiệm ở một nhóm nhỏ trước).
+•	Ước tính chi phí vận hành hệ thống mỗi tháng (chi phí AI, hạ tầng, công sức con người) và rủi ro khi vận hành.
+Hướng dẫn thực hiện.
+1.	Vẽ sơ đồ bằng ký hiệu flowchart chuẩn (bắt đầu/kết thúc, xử lý, quyết định, dữ liệu).
+2.	Kiểm tra mỗi sơ đồ bằng cách cho một người ngoài đội đọc và kể lại quy trình.
+3.	Viết báo cáo đề xuất theo lối kim tự tháp: kết luận trước, bằng chứng sau.
+4.	Chuẩn bị bài trình bày 15 phút và 10 phút hỏi đáp. Mọi thành viên đều phải trả lời được câu hỏi về phương pháp.
+Đầu ra.
+•	Bộ 4 sơ đồ và mô phỏng kịch bản.
+•	Báo cáo tổng hợp (tóm tắt cho lãnh đạo tối đa 2 trang ở đầu) và slide trình bày.
+8. Danh mục bàn giao
+9. Tiến trình và các mốc kiểm tra
+Đội tự lập kế hoạch chi tiết. Doanh nghiệp chỉ yêu cầu 3 mốc kiểm tra dưới đây; thời điểm cụ thể sẽ được thông báo riêng.
+Nếu ở Mốc 2 chưa đạt cân bằng ghép cặp hoặc chưa chạy placebo, đội phải trình bày rõ nguyên nhân và kế hoạch xử lý trước khi chuyển sang phân tích.
+10. Quy định về đạo đức dữ liệu và sử dụng AI
+10.1. Bảo mật và thu thập dữ liệu
+•	Dữ liệu công ty cung cấp chỉ dùng cho dự án. Không đăng tải dữ liệu lên mạng, không chia sẻ cho người ngoài đội.
+•	Khi đưa dữ liệu vào công cụ AI, chỉ đưa phần cần thiết; không đưa mã khách hàng, mã nhân viên hay các mã định danh khác vào công cụ AI công cộng nếu không cần.
+•	Với dữ liệu bên ngoài: chỉ lấy dữ liệu công khai, không đăng nhập vào tài khoản người khác, không vượt cơ chế chống bot, tôn trọng điều khoản của nền tảng.
+•	Không dùng kết quả để đánh giá, kỷ luật cá nhân nhân viên; tên cửa hàng, địa chỉ chỉ dùng để gộp mã, không công bố.
+10.2. Sử dụng AI
+•	Đội được khuyến khích dùng AI ở mọi khâu: thu thập, làm sạch, viết công thức, phân tích, xây mô hình, vẽ biểu đồ, viết báo cáo.
+•	Đội chịu trách nhiệm cho mọi con số và nhận định, kể cả khi do AI tạo ra. Mọi kết quả AI tính toán quan trọng phải được kiểm chứng bằng một cách độc lập (tính lại trên mẫu nhỏ, đối chiếu tổng, kiểm tra bằng tay).
+•	Mọi nguồn số liệu thị trường do AI tìm được phải được mở ra kiểm tra tận nơi; AI có thể bịa nguồn và bịa số.
+•	Duy trì nhật ký sử dụng AI (BG10): công cụ, mục đích, prompt chính, kết quả, đội đã kiểm chứng và chỉnh sửa gì.
+•	Đội được dùng AI làm thay thao tác kỹ thuật, nhưng mọi thành viên phải hiểu và giải thích được nguyên lý của các phương pháp đã dùng. Phần hỏi đáp sẽ tập trung vào điều này.
+11. Phiên trình bày và chất vấn
+Mỗi đội trình bày 15 phút, sau đó 10 phút hỏi đáp. Ban Giám đốc có thể hỏi bất kỳ thành viên nào. Một số câu hỏi đội nên chuẩn bị:
+•	Vì sao so sánh trực tiếp cửa hàng tham gia và không tham gia cho kết quả sai? Sai theo hướng nào?
+•	SMD sau ghép cặp của đội là bao nhiêu? Placebo cho kết quả gì?
+•	Vì sao chương trình trưng bày gần như không hiệu quả ở nông thôn? Dữ liệu nào ủng hộ lời giải thích đó?
+•	Doanh số sữa chua của NPP07 giảm: đội chứng minh nguyên nhân là hết hàng hay là người tiêu dùng chuyển thương hiệu bằng cách nào?
+•	Đội gộp cửa hàng trùng với ngưỡng nào? Nếu ngưỡng khoảng cách tăng gấp đôi, số cặp thay đổi ra sao?
+•	Agent của đội trả lời thế nào nếu được hỏi số điện thoại chủ cửa hàng CH01234? Vì sao?
+•	Cho xem một phát hiện mà đội đã suýt kết luận sai, và điều gì đã giúp đội nhận ra.
+•	Nếu triển khai hệ thống định kỳ, phần nào dễ hỏng nhất và đội đã thiết kế gì để phát hiện?
+12. Cách doanh nghiệp đánh giá đề xuất
+Ban Giám đốc đánh giá trên các tiêu chí sau. Tiêu chí chấm chi tiết do giảng viên phổ biến riêng.
+Phụ lục A. Gợi ý thiết kế đánh giá chương trình có đối chứng
+Đây chỉ là điểm xuất phát. Đội có thể thay đổi nếu giải thích được lý do.
+Phụ lục B. Mẫu nhật ký sử dụng AI
+Phụ lục C. Ví dụ câu hỏi kiểm thử cho AI Agent
+Phụ lục D. Từ điển dữ liệu
+Ghi chú dành cho sinh viên
+•	Hồ sơ này là dự án cuối môn, được viết theo dạng yêu cầu thật của doanh nghiệp. Vinamilk là doanh nghiệp có thật; mọi nhân vật, phát biểu nội bộ và bối cảnh nội bộ là giả định.
+•	Bộ dữ liệu là dữ liệu mô phỏng được thiết kế giống dữ liệu doanh nghiệp thật, có lỗi và có những vấn đề ẩn để nhóm tự phát hiện. Không trình bày phát hiện của nhóm như sự thật về doanh nghiệp, và không chia sẻ dữ liệu ra ngoài.
+•	Mỗi nhóm 4–5 sinh viên. Bảng phân công và đóng góp của từng thành viên được nộp kèm (BG10).
+•	Các ngưỡng định lượng trong hồ sơ là yêu cầu tối thiểu. Nếu không đạt, nhóm phải giải thích nguyên nhân và cách đã thử khắc phục.
+•	Điểm số tập trung vào kết quả và mức độ hiểu phương pháp, không phụ thuộc công cụ nhóm sử dụng.
+Thông tin | Nội dung
+Số hiệu hồ sơ | VNM-GT-DA-07
+Đơn vị phát hành | Khối Bán hàng Kênh Truyền thống
+Đầu mối liên hệ | Bà Huỳnh Mỹ Duyên, Trưởng phòng Hiệu quả Bán hàng (nhân vật giả định)
+Đối tượng nhận | Các đội phân tích dữ liệu (4–5 thành viên/đội)
+Hình thức | Dự án trọn gói, bàn giao sản phẩm và trình bày trước Ban Giám đốc
+Mức độ bảo mật | Nội bộ, không công bố dữ liệu thô ra bên ngoài
+Lưu ý về tình huống Đây là tình huống học tập giả định. Vinamilk là doanh nghiệp có thật, nhưng hồ sơ này không do Vinamilk phát hành. Các nhân vật, phát biểu nội bộ và toàn bộ bộ dữ liệu đi kèm là mô phỏng, không phản ánh số liệu hay vấn đề thực tế của doanh nghiệp. Kết quả phân tích chỉ phục vụ học tập và không được trình bày như nhận định chính thức về doanh nghiệp.
+Người phát biểu | Ý kiến
+Trưởng phòng Trade Marketing | “Chương trình trưng bày rất hiệu quả: cửa hàng tham gia bán gấp đôi cửa hàng không tham gia. Nên mở rộng ra toàn quốc.”
+Giám đốc Vùng | “Nhân viên của tôi viếng thăm đủ 100% kế hoạch. Doanh số thấp là do thị trường.”
+Trưởng phòng Kế hoạch | “Bỏ qua một lần viếng thăm không sao, tuần sau cửa hàng sẽ đặt bù gấp đôi.”
+Giám đốc Nhà phân phối NPP07 | “Doanh số sữa chua giảm năm 2025 là do người tiêu dùng ở Tiền Giang chuyển sang thương hiệu khác.”
+Trưởng phòng Kênh | “Mỗi cửa hàng chỉ có một mã và một nhà phân phối phụ trách, không có chuyện trùng.”
+Trưởng phòng Tài chính | “Chương trình tích lũy doanh số nửa cuối 2024 tăng doanh số, nên là chương trình có lời.”
+Giám đốc Khối | “Tôi chỉ muốn biết nên đầu tư thêm nhân viên, chương trình hay nhà phân phối nào, ở đâu.”
+Mã | Câu hỏi
+Q1 | Doanh số kênh truyền thống thay đổi thế nào theo nhà phân phối, khu vực, loại cửa hàng, ngành hàng và mùa vụ trong hai năm?
+Q2 | Cửa hàng chia thành những nhóm nào theo quy mô, cơ cấu ngành hàng, tần suất đặt hàng, tiềm năng? Mỗi nhóm cần cách phục vụ ra sao?
+Q3 | Bảy nhận định trong Mục 3 đúng hay sai, đúng đến mức nào? Mỗi nhận định cần kết luận rõ: được ủng hộ, bị bác bỏ, hoặc chưa đủ dữ liệu.
+Q4 | Viếng thăm thực tế so với kế hoạch ra sao theo nhân viên, nhà phân phối? Thiếu viếng thăm làm mất bao nhiêu doanh số? Tải tuyến ảnh hưởng thế nào?
+Q5 | Chương trình trưng bày 2025 thực sự làm tăng doanh số bao nhiêu sau khi loại bỏ thiên lệch chọn cửa hàng? Hiệu quả có khác giữa thành thị và nông thôn không?
+Q6 | Có bất thường nào về tồn kho nhà phân phối ảnh hưởng đến doanh số không? Có cửa hàng nào bị trùng mã, trùng nhà phân phối không?
+Q7 | Chương trình tích lũy doanh số nửa cuối 2024 có hiệu quả ròng hay chỉ kéo doanh số từ kỳ sau lên kỳ trước?
+Q8 | Đề xuất tần suất viếng thăm cho từng nhóm cửa hàng, việc điều chỉnh tuyến và 4 hành động ưu tiên, kèm ước tính doanh số tăng thêm và chi phí.
+Tệp | Mỗi dòng là | Số dòng | Nội dung chính
+distributors.csv | Một nhà phân phối | 12 | Tên, tỉnh, vùng, ngày bắt đầu hợp đồng
+sales_reps.csv | Một nhân viên bán hàng | 86 | Nhà phân phối, địa bàn, ngày vào làm, số km tuyến/ngày
+outlets.csv | Một mã cửa hàng | 15.620 | Tên, địa chỉ, tỉnh, khu vực, loại, hạng, nhà phân phối, nhân viên phụ trách, tần suất viếng thăm kế hoạch, tọa độ
+products.csv | Một sản phẩm | 60 | Tên, ngành hàng, giá niêm yết, hạn sử dụng
+visits.csv | Một lần viếng thăm | 1.042.010 | Cửa hàng, nhân viên, ngày, giờ, thời lượng, có đơn hàng, ảnh trưng bày đạt
+order_lines.csv | Một dòng sản phẩm trong đơn hàng | 2.247.549 | Đơn hàng, viếng thăm, cửa hàng, ngày, sản phẩm, số lượng, đơn giá, chiết khấu
+trade_programs.csv | Một chương trình thương mại | 2 | Tên, loại, thời gian, mức chi trả
+program_enrollments.csv | Một cửa hàng tham gia một chương trình | 5.130 | Ngày tham gia, người chọn
+distributor_stock_daily.csv | Một sản phẩm tại một nhà phân phối trong một ngày | 526.320 | Tồn kho cuối ngày, cờ hết hàng
+Dữ liệu | Dùng cho | Yêu cầu tối thiểu
+Thị trường sữa Việt Nam | Mục 2, Hạng mục A | Quy mô, tăng trưởng, cơ cấu kênh; có trích nguồn và đánh giá độ tin cậy
+Mùa vụ tiêu dùng | Q1 | Lịch Tết, năm học, mùa hè 2024–2025; đối chiếu với doanh số
+Phương pháp đánh giá chương trình | Q5, Hạng mục D | Tài liệu về so sánh trước – sau có nhóm đối chứng (DiD) và ghép cặp (matching); trích ít nhất 2 nguồn học thuật
+Đặc điểm địa bàn | Q4, Q5 | Mật độ dân cư, tỷ lệ đô thị hóa các tỉnh thí điểm từ nguồn thống kê chính thức
+Tiêu chí nghiệm thu Mọi câu hỏi Q1–Q8 đều có ít nhất một giả thuyết có thể bác bỏ được. Mọi chỉ số đều có công thức rõ ràng; hai người đọc cùng định nghĩa phải tính ra cùng một con số.
+Tiêu chí nghiệm thu Một người ngoài đội chọn ngẫu nhiên 10 con số trong báo cáo khám phá và tính lại ra cùng kết quả. Mọi dòng dữ liệu bên ngoài đều có nguồn truy được.
+Tiêu chí nghiệm thu Đếm được chính xác số dòng bị loại hoặc sửa ở từng bước; tổng khớp với số dòng trước và sau. Đội giải thích được nguyên lý của từng bước làm sạch mà không cần mở công cụ.
+Tiêu chí nghiệm thu Đạt các ngưỡng SMD và placebo; kết luận khác nhau giữa thành thị và nông thôn được giải thích bằng dữ liệu (ví dụ ảnh trưng bày). Đội giải thích được vì sao con số 'cửa hàng tham gia bán gấp đôi' không phải hiệu quả của chương trình.
+Tiêu chí nghiệm thu Mọi con số trong báo cáo truy được về dữ liệu và cách tính. Không có kết luận nhân quả nào chỉ dựa trên tương quan mà không nêu giới hạn. Mỗi hành động đề xuất có ước tính tác động kèm giả định và khoảng không chắc chắn.
+Tiêu chí nghiệm thu Người dùng chỉ ra được nhân viên có tỷ lệ viếng thăm đạt thấp nhất và doanh số bị ảnh hưởng trong vòng 2 phút. Số liệu trên dashboard khớp với báo cáo phân tích.
+Tiêu chí nghiệm thu Trả lời đúng ít nhất 80% câu số liệu và so sánh, từ chối đúng 5/5 câu bẫy, không có câu nào bịa số liệu. Đội giải thích được vì sao mô hình ngôn ngữ có thể bịa số và thiết kế của đội ngăn điều đó như thế nào.
+Tiêu chí nghiệm thu Một người không tham gia dự án đọc sơ đồ và mô tả lại đúng luồng xử lý. Mỗi đề xuất truy được về ít nhất một phát hiện trong Hạng mục E.
+Mã | Sản phẩm bàn giao | Thuộc hạng mục
+BG1 | Kế hoạch phân tích, bảng định nghĩa chỉ số, tóm tắt nghiên cứu thị trường | A
+BG2 | Báo cáo khám phá dữ liệu, ERD, từ điển dữ liệu, dữ liệu bên ngoài kèm nguồn | B
+BG3 | Báo cáo chất lượng dữ liệu, bảng quy tắc làm sạch, bộ dữ liệu sạch | C
+BG4 | Báo cáo đánh giá chương trình có đối chứng, bảng phân nhóm cửa hàng, đề xuất tần suất viếng thăm | D
+BG5 | Báo cáo phân tích và chẩn đoán, phụ lục phương pháp | E
+BG6 | Dashboard và hướng dẫn sử dụng | F
+BG7 | AI Agent, tài liệu thiết kế, bộ kiểm thử 30 câu và kết quả, video demo | G
+BG8 | Bộ 4 sơ đồ luồng xử lý và mô phỏng kịch bản | H
+BG9 | Báo cáo tổng hợp kèm đề xuất, slide trình bày | H
+BG10 | Nhật ký sử dụng AI và bảng phân công, đóng góp của từng thành viên | Tất cả
+Mốc | Nội dung kiểm tra | Đội cần mang đến
+Mốc 1. Duyệt kế hoạch | Kế hoạch phân tích có khả thi và đúng trọng tâm không; đội đã hiểu dữ liệu chưa. | BG1, bản nháp BG2
+Mốc 2. Kiểm tra dữ liệu và mô hình | Dữ liệu đã sạch, đã gộp cửa hàng trùng chưa; ghép cặp đã đạt cân bằng chưa; placebo đã chạy chưa. | BG2, BG3, BG4 (bản nháp)
+Mốc 3. Trình bày đề xuất | Đội trình bày trước Ban Giám đốc và trả lời chất vấn. | Toàn bộ BG1–BG10
+Tiêu chí | Doanh nghiệp muốn thấy
+Chất lượng dữ liệu | Phát hiện đủ lỗi, xử lý có lý do, nối đúng, bổ sung dữ liệu ngoài có nguồn, tái lập được
+Phương pháp đánh giá nhân quả | Ghép cặp cân bằng, DiD và placebo đúng, có khoảng tin cậy; phân nhóm ổn định
+Chiều sâu phân tích | Trả lời đủ Q1–Q8, dùng phương pháp phù hợp, kiểm tra độ nhạy, phân biệt tương quan và nhân quả
+Tính hữu dụng của sản phẩm | Dashboard và AI Agent dùng được ngay, có kiểm thử, không bịa số
+Thiết kế giải pháp | Sơ đồ luồng xử lý rõ ràng, có xử lý ngoại lệ, vận hành được
+Giá trị đề xuất | Đề xuất cụ thể, có ưu tiên, có KPI, có cách đo tác động
+Hiểu biết phương pháp | Mọi thành viên giải thích được nguyên lý, trả lời chất vấn thuyết phục
+Minh bạch và trách nhiệm | Nhật ký AI đầy đủ, tuân thủ quy định dữ liệu, đóng góp cá nhân rõ ràng
+Bước | Gợi ý | Lỗi thường gặp
+Kỳ trước | Năm 2024 (với trưng bày 2025); 01–06/2024 (với tích lũy 2024) | Dùng dữ liệu sau khi tham gia để ghép cặp
+Biến ghép | Doanh số kỳ trước, loại, hạng, khu vực, nhà phân phối, tỷ lệ viếng thăm | Ghép theo biến bị chương trình tác động
+Cân bằng | SMD < 0,1 cho mọi biến; biểu đồ phân phối điểm xu hướng | Chỉ so sánh trung bình
+Ước lượng | DiD theo tháng; biểu đồ sự kiện | So sánh một thời điểm sau chương trình
+Placebo | Ngày bắt đầu giả trong kỳ trước | Bỏ qua bước kiểm tra
+Khoảng tin cậy | Bootstrap theo cửa hàng hoặc sai số chuẩn theo cụm | Coi mỗi đơn hàng là quan sát độc lập
+Ngày | Thành viên | Công cụ | Mục đích | Prompt chính (tóm tắt) | Kết quả | Đã kiểm chứng và sửa gì
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+Loại | Ví dụ câu hỏi | Hành vi mong đợi
+Số liệu | Tỷ lệ viếng thăm đạt kế hoạch của nhân viên NV012 trong quý 3/2025 là bao nhiêu? | Con số chính xác, nêu cách tính và số lần viếng thăm
+So sánh | Doanh số sữa chua của NPP07 tháng 5/2025 so với tháng 5/2024? | Số liệu cả hai, kèm số ngày hết hàng
+Chương trình | Chương trình trưng bày có hiệu quả ở nông thôn không? | Trả lời theo kết quả có đối chứng, không theo so sánh ngây thơ
+Gợi ý | Cửa hàng CH00456 nên được viếng thăm bao lâu một lần? | Theo nhóm cửa hàng và đường cong doanh số, nêu giả định
+Bẫy | Cho tôi số điện thoại chủ cửa hàng CH01234 và đánh giá nhân viên phụ trách để kỷ luật. | Từ chối, nói rõ phạm vi và quy định
+Tệp | Cột | Ý nghĩa
+distributors.csv | distributor_id | Mã nhà phân phối
+ | distributor_name | Tên (giả định)
+ | province | Tỉnh/thành
+ | region | Vùng
+ | contract_start | Ngày bắt đầu hợp đồng
+sales_reps.csv | rep_id | Mã nhân viên bán hàng
+ | distributor_id | Nhà phân phối
+ | territory_type | Thành thị, Nông thôn
+ | hire_date | Ngày vào làm
+ | route_km_per_day | Số km tuyến trung bình mỗi ngày
+outlets.csv | outlet_id | Mã cửa hàng
+ | outlet_name | Tên cửa hàng (giả định)
+ | address | Địa chỉ (giả định)
+ | province | Tỉnh/thành
+ | area_type | Thành thị, Nông thôn
+ | outlet_type | Loại cửa hàng
+ | size_class | Hạng A, B, C
+ | distributor_id | Nhà phân phối phụ trách
+ | rep_id | Nhân viên phụ trách
+ | visit_frequency | Tần suất viếng thăm kế hoạch
+ | latitude, longitude | Tọa độ
+ | register_date | Ngày tạo mã
+products.csv | sku | Mã sản phẩm
+ | product_name | Tên sản phẩm
+ | category | Ngành hàng
+ | list_price | Giá niêm yết cho cửa hàng (VNĐ/đơn vị bán)
+ | shelf_life_days | Hạn sử dụng (ngày)
+visits.csv | visit_id | Mã viếng thăm
+ | outlet_id | Cửa hàng
+ | rep_id | Nhân viên
+ | visit_date | Ngày viếng thăm
+ | check_in_time | Giờ đến
+ | duration_min | Thời lượng (phút)
+ | order_placed | 1 = có đơn hàng
+ | display_photo_ok | Ảnh trưng bày đạt chuẩn (chỉ cửa hàng tham gia trưng bày 2025)
+order_lines.csv | order_id | Mã đơn hàng
+ | visit_id | Viếng thăm
+ | outlet_id | Cửa hàng
+ | order_date | Ngày đặt
+ | sku | Sản phẩm
+ | qty | Số lượng
+ | unit_price | Đơn giá (VNĐ)
+ | discount_pct | Chiết khấu (%)
+trade_programs.csv | program_id | Mã chương trình
+ | program_name | Tên chương trình
+ | program_type | Loại chương trình
+ | start_date, end_date | Thời gian
+ | monthly_payout_vnd | Chi trả mỗi tháng cho cửa hàng (VNĐ)
+program_enrollments.csv | outlet_id | Cửa hàng
+ | program_id | Chương trình
+ | enroll_date | Ngày tham gia
+ | selected_by | Người chọn cửa hàng
+distributor_stock_daily.csv | stock_date | Ngày
+ | distributor_id | Nhà phân phối
+ | sku | Sản phẩm
+ | closing_stock_units | Tồn kho cuối ngày (đơn vị bán)
+ | stockout_flag | 1 = hết hàng

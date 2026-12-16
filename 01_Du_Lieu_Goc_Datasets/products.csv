@@ -1,0 +1,61 @@
+﻿sku,product_name,category,list_price,shelf_life_days
+VM001,Sữa tươi tiệt trùng có đường 180ml lốc 4,Sữa tươi tiệt trùng,39000,270
+VM002,Sữa tươi tiệt trùng không đường 180ml lốc 4,Sữa tươi tiệt trùng,46000,180
+VM003,Sữa tươi tiệt trùng ít đường 110ml lốc 4,Sữa tươi tiệt trùng,30000,270
+VM004,Sữa tươi tiệt trùng có đường 1L,Sữa tươi tiệt trùng,23000,180
+VM005,Sữa tươi tiệt trùng không đường 1L,Sữa tươi tiệt trùng,39000,270
+VM006,Sữa tươi tiệt trùng socola 180ml lốc 4,Sữa tươi tiệt trùng,49000,270
+VM007,Sữa tươi tiệt trùng dâu 180ml lốc 4,Sữa tươi tiệt trùng,35000,180
+VM008,Sữa tươi tiệt trùng tách béo 1L,Sữa tươi tiệt trùng,25000,270
+VM009,Sữa tươi tiệt trùng bổ sung canxi 180ml lốc 4,Sữa tươi tiệt trùng,46000,180
+VM010,Sữa tươi tiệt trùng học đường 110ml lốc 4,Sữa tươi tiệt trùng,50000,180
+VM011,Sữa tươi tiệt trùng có đường 220ml lốc 4,Sữa tươi tiệt trùng,39000,180
+VM012,Sữa tươi tiệt trùng organic 1L,Sữa tươi tiệt trùng,42000,270
+VM013,Sữa chua ăn có đường hộp 100g lốc 4,Sữa chua ăn,41000,30
+VM014,Sữa chua ăn không đường lốc 4,Sữa chua ăn,23000,45
+VM015,Sữa chua ăn nha đam lốc 4,Sữa chua ăn,37000,30
+VM016,Sữa chua ăn trái cây lốc 4,Sữa chua ăn,21000,30
+VM017,Sữa chua ăn ít đường lốc 4,Sữa chua ăn,37000,30
+VM018,Sữa chua ăn dâu lốc 4,Sữa chua ăn,36000,45
+VM019,Sữa chua ăn nếp cẩm lốc 4,Sữa chua ăn,23000,30
+VM020,Sữa chua ăn Hy Lạp lốc 4,Sữa chua ăn,29000,45
+VM021,Sữa chua uống men sống 65ml lốc 5,Sữa chua uống,40000,270
+VM022,Sữa chua uống cam 180ml lốc 4,Sữa chua uống,29000,180
+VM023,Sữa chua uống dâu 180ml lốc 4,Sữa chua uống,24000,270
+VM024,Sữa chua uống nho 180ml lốc 4,Sữa chua uống,33000,270
+VM025,Sữa chua uống men sống ít đường lốc 5,Sữa chua uống,20000,270
+VM026,Sữa chua uống táo 180ml lốc 4,Sữa chua uống,34000,180
+VM027,Sữa bột trẻ em số 1 lon 400g,Sữa bột trẻ em,307000,720
+VM028,Sữa bột trẻ em số 1 lon 800g,Sữa bột trẻ em,595000,720
+VM029,Sữa bột trẻ em số 2 lon 400g,Sữa bột trẻ em,586000,720
+VM030,Sữa bột trẻ em số 2 lon 800g,Sữa bột trẻ em,318000,720
+VM031,Sữa bột trẻ em số 3 lon 800g,Sữa bột trẻ em,493000,720
+VM032,"Sữa bột trẻ em số 3 lon 1,5kg",Sữa bột trẻ em,355000,720
+VM033,Sữa bột trẻ em số 4 lon 800g,Sữa bột trẻ em,448000,720
+VM034,"Sữa bột trẻ em số 4 lon 1,5kg",Sữa bột trẻ em,479000,720
+VM035,Sữa bột trẻ em số tăng cân lon 900g,Sữa bột trẻ em,511000,720
+VM036,Sữa bột trẻ em số pha sẵn lon 180ml lốc 4,Sữa bột trẻ em,505000,720
+VM037,Sữa đặc lon 380g,Sữa đặc,26000,270
+VM038,Sữa đặc hộp giấy 380g,Sữa đặc,34000,270
+VM039,Sữa đặc tuýp 165g,Sữa đặc,36000,180
+VM040,Sữa đặc lon 1kg,Sữa đặc,31000,180
+VM041,Sữa hạt – đậu nành đậu nành 200ml lốc 4,Sữa hạt – đậu nành,23000,270
+VM042,Sữa hạt – đậu nành óc chó 180ml lốc 4,Sữa hạt – đậu nành,27000,270
+VM043,Sữa hạt – đậu nành hạnh nhân 180ml lốc 4,Sữa hạt – đậu nành,29000,270
+VM044,Sữa hạt – đậu nành đậu đỏ 180ml lốc 4,Sữa hạt – đậu nành,39000,180
+VM045,Sữa hạt – đậu nành mè đen 180ml lốc 4,Sữa hạt – đậu nành,35000,180
+VM046,Sữa hạt – đậu nành 9 loại hạt 1L,Sữa hạt – đậu nành,26000,180
+VM047,Sữa hạt – đậu nành đậu nành ít đường 1L,Sữa hạt – đậu nành,43000,270
+VM048,Sữa hạt – đậu nành gạo lứt 180ml lốc 4,Sữa hạt – đậu nành,47000,180
+VM049,Nước giải khát nước ép cam 1L,Nước giải khát,34000,270
+VM050,Nước giải khát trà xanh 450ml lốc 6,Nước giải khát,52000,180
+VM051,Nước giải khát nước ép táo 1L,Nước giải khát,56000,270
+VM052,Nước giải khát nước khoáng 500ml lốc 6,Nước giải khát,61000,180
+VM053,Nước giải khát trà sữa 180ml lốc 4,Nước giải khát,40000,270
+VM054,Nước giải khát nước ép đào 1L,Nước giải khát,47000,270
+VM055,Kem – phô mai kem hộp 450ml,Kem – phô mai,47000,60
+VM056,Kem – phô mai kem que socola hộp 6,Kem – phô mai,58000,60
+VM057,Kem – phô mai phô mai miếng hộp 8,Kem – phô mai,73000,30
+VM058,Kem – phô mai kem ốc quế hộp 6,Kem – phô mai,73000,60
+VM059,Kem – phô mai phô mai que hộp 4,Kem – phô mai,62000,45
+VM060,Kem – phô mai kem dừa hộp 450ml,Kem – phô mai,43000,45

@@ -1,0 +1,545 @@
+{
+  "session_id": "sess_20261216_141324_53",
+  "session_name": "enterprise_50_rows.csv",
+  "is_generic": true,
+  "has_causal_program": false,
+  "generated_at": "2026-12-16T14:13:24",
+  "clean_parquet_path": "/Users/linhkhanhnguyeenn/Antigravity/DA301-CUOIMON/05_Kiem_Toan_Va_Nhat_Ky_He_Thong/custom_workspace/sess_20261216_141324_53_clean.parquet",
+  "schema_detected": {
+    "fact_table": "enterprise_50_rows",
+    "joined_dims": [],
+    "entity_col": "branch_name",
+    "dim_col": "branch_name",
+    "date_col": "sale_date"
+  },
+  "step1": {
+    "total_rows_actual": 50,
+    "total_rows_expected": 50,
+    "files_profile": [
+      {
+        "filename": "enterprise_50_rows.csv",
+        "table": "enterprise_50_rows",
+        "actual_rows": 50,
+        "expected_rows": 50,
+        "row_diff": 0,
+        "col_count": 8,
+        "size_mb": 0.003,
+        "sha256": "auto_enterprise",
+        "utf8_ok": true,
+        "header_ok": true,
+        "columns": [
+          {
+            "name": "invoice_id",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 50,
+            "summary": "INV001 (1), INV038 (1), INV028 (1), INV029 (1)"
+          },
+          {
+            "name": "branch_name",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 5,
+            "summary": "ChiNhanh_Beta (10), ChiNhanh_Gamma (10), ChiNhanh_Delta (10), ChiNhanh_Omega (10)"
+          },
+          {
+            "name": "sale_date",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 6,
+            "summary": "2025-02-12 (9), 2025-03-12 (9), 2025-04-12 (8), 2025-05-12 (8)"
+          },
+          {
+            "name": "line_of_business",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 3,
+            "summary": "NoiThat (17), PhanMem (17), ThietBiVanPhong (16)"
+          },
+          {
+            "name": "qty",
+            "dtype": "NUMERIC",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 7,
+            "summary": "Min: 1.00 | Median: 4.00 | Max: 7.00"
+          },
+          {
+            "name": "unit_price",
+            "dtype": "NUMERIC",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 3,
+            "summary": "Min: 250,000.00 | Median: 450,000.00 | Max: 800,000.00"
+          },
+          {
+            "name": "discount_pct",
+            "dtype": "NUMERIC",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 1,
+            "summary": "Min: 0.00 | Median: 0.00 | Max: 0.00"
+          },
+          {
+            "name": "stockout_flag",
+            "dtype": "NUMERIC",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 2,
+            "summary": "Min: 0.00 | Median: 0.00 | Max: 1.00"
+          }
+        ]
+      }
+    ],
+    "fk_checks": [],
+    "table_names": [
+      "enterprise_50_rows"
+    ]
+  },
+  "step2": {
+    "total_raw_rows": 50,
+    "clean_rows": 50,
+    "entities_count": 5,
+    "five_dimensions": [
+      {
+        "dimension": "1. Đầy đủ (Completeness)",
+        "issue_count": 0,
+        "action": "Kiểm toán NULL và điền chuẩn hóa các trường chiết khấu/chỉ số."
+      },
+      {
+        "dimension": "2. Trùng lặp (Uniqueness)",
+        "issue_count": 0,
+        "action": "Loại bỏ nguyên dòng trùng lặp và chuẩn hóa khóa nối PK → FK."
+      },
+      {
+        "dimension": "3. Hợp lệ (Validity)",
+        "issue_count": 0,
+        "action": "Phát hiện và hiệu chỉnh đơn giá ngoại lai (×10) theo trung vị ngành hàng."
+      },
+      {
+        "dimension": "4. Nhất quán (Consistency)",
+        "issue_count": 0,
+        "action": "Chuẩn hóa ngày ISO, đồng nhất nhãn danh mục và tách bạch hàng trả lại."
+      },
+      {
+        "dimension": "5. Kịp thời (Timeliness)",
+        "issue_count": 0,
+        "action": "Kiểm tra phạm vi thời gian hợp lệ trên toàn bộ bản ghi."
+      }
+    ],
+    "detailed_issues": [
+      {
+        "table": "enterprise_50_rows",
+        "issue": "Dòng trùng lặp hoàn toàn (Exact Duplicates)",
+        "dimension": "Trùng lặp",
+        "count": 0,
+        "pct": 0.0,
+        "treatment": "Loại bỏ bản ghi trùng, lưu bảng đối soát."
+      },
+      {
+        "table": "enterprise_50_rows",
+        "issue": "Ngày hỗn hợp định dạng (DD/MM/YYYY)",
+        "dimension": "Nhất quán",
+        "count": 0,
+        "pct": 0.0,
+        "treatment": "Chuẩn hóa sang ISO YYYY-MM-DD."
+      },
+      {
+        "table": "enterprise_50_rows",
+        "issue": "Giá trị ngoại lai / đơn giá gấp ~10× trung vị",
+        "dimension": "Hợp lệ",
+        "count": 0,
+        "pct": 0.0,
+        "treatment": "Chia 10 để khôi phục đúng đơn vị tiền tệ."
+      },
+      {
+        "table": "enterprise_50_rows",
+        "issue": "Số lượng / giá trị âm (Hàng trả lại)",
+        "dimension": "Nhất quán",
+        "count": 0,
+        "pct": 0.0,
+        "treatment": "Giữ nguyên nghiệp vụ; tách riêng cột giá trị trả lại."
+      },
+      {
+        "table": "enterprise_50_rows",
+        "issue": "Viết hoa/thường danh mục không đồng nhất",
+        "dimension": "Nhất quán",
+        "count": 0,
+        "pct": 0.0,
+        "treatment": "Gộp về nhãn chuẩn theo tần suất phổ biến."
+      },
+      {
+        "table": "enterprise_50_rows",
+        "issue": "Giá trị khuyết (NULL) đã điền chuẩn hóa",
+        "dimension": "Đầy đủ",
+        "count": 0,
+        "pct": 0.0,
+        "treatment": "Điền 0 cho chiết khấu khuyết; bảo toàn các trường không bắt buộc."
+      }
+    ],
+    "before_after_tables": [
+      {
+        "table": "enterprise_50_rows (Bảng trung tâm)",
+        "raw_rows": 50,
+        "clean_rows": 50,
+        "removed_or_quarantined": 0
+      }
+    ],
+    "reconciliation": {
+      "orphan_fk_count": 0,
+      "total_net_value": 98100000.0,
+      "total_return_value": 0.0,
+      "revenue_diff_vnd": 0.0,
+      "gate0_passed": true
+    }
+  },
+  "step3": {
+    "mode": "standard_enterprise",
+    "weighted_kpis": {
+      "total_net_value": 98100000.0,
+      "total_return_value": 0.0,
+      "avg_per_record": 1962000.0,
+      "return_rate_pct": 0.0,
+      "pareto_top20_share_pct": 22.2,
+      "pareto_top20_count": 1,
+      "total_entities": 5,
+      "avg_stockout_pct": 10.0,
+      "silhouette_score": 0.0
+    },
+    "cluster_profiles": [
+      {
+        "rank": 1,
+        "label": "Toàn bộ đơn vị",
+        "count": 5,
+        "share_pct": 100.0,
+        "avg_value": 19620000.0,
+        "avg_records": 10.0,
+        "strategy": "Cỡ mẫu nhỏ (< 6 đơn vị) — theo dõi trực tiếp từng đơn vị."
+      }
+    ],
+    "correlations": [
+      {
+        "pair": "Tỷ lệ hết hàng/sự cố vs Tổng giá trị theo branch_name",
+        "r": 0.414,
+        "p_value": 0.48805,
+        "note": "Kiểm tra dấu âm cho thấy tác động mất doanh thu do thiếu hàng."
+      }
+    ],
+    "monthly_trend": [
+      {
+        "ym": "2025-01",
+        "net_value": 8750000.0,
+        "return_value": 0.0,
+        "stockout_pct": 12.5,
+        "count": 8
+      },
+      {
+        "ym": "2025-02",
+        "net_value": 24800000.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "count": 9
+      },
+      {
+        "ym": "2025-03",
+        "net_value": 14850000.0,
+        "return_value": 0.0,
+        "stockout_pct": 22.22,
+        "count": 9
+      },
+      {
+        "ym": "2025-04",
+        "net_value": 8000000.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "count": 8
+      },
+      {
+        "ym": "2025-05",
+        "net_value": 26400000.0,
+        "return_value": 0.0,
+        "stockout_pct": 25.0,
+        "count": 8
+      },
+      {
+        "ym": "2025-06",
+        "net_value": 15300000.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "count": 8
+      }
+    ],
+    "by_dimension": [
+      {
+        "name": "ChiNhanh_Beta",
+        "net_value": 21800000.0,
+        "return_value": 0.0,
+        "count": 10,
+        "stockout_pct": 0.0,
+        "share_pct": 22.2
+      },
+      {
+        "name": "ChiNhanh_Alpha",
+        "net_value": 21450000.0,
+        "return_value": 0.0,
+        "count": 10,
+        "stockout_pct": 50.0,
+        "share_pct": 21.9
+      },
+      {
+        "name": "ChiNhanh_Omega",
+        "net_value": 20900000.0,
+        "return_value": 0.0,
+        "count": 10,
+        "stockout_pct": 0.0,
+        "share_pct": 21.3
+      },
+      {
+        "name": "ChiNhanh_Delta",
+        "net_value": 17550000.0,
+        "return_value": 0.0,
+        "count": 10,
+        "stockout_pct": 0.0,
+        "share_pct": 17.9
+      },
+      {
+        "name": "ChiNhanh_Gamma",
+        "net_value": 16400000.0,
+        "return_value": 0.0,
+        "count": 10,
+        "stockout_pct": 0.0,
+        "share_pct": 16.7
+      }
+    ]
+  },
+  "step4": {
+    "kpis": {
+      "net_value": 98100000.0,
+      "return_value": 0.0,
+      "records_count": 50,
+      "entities_count": 5,
+      "avg_stockout_pct": 10.0
+    },
+    "entities": [
+      {
+        "entity": "ChiNhanh_Beta",
+        "records": 10,
+        "net_value": 21800000.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "avg_order": 2180000.0
+      },
+      {
+        "entity": "ChiNhanh_Alpha",
+        "records": 10,
+        "net_value": 21450000.0,
+        "return_value": 0.0,
+        "stockout_pct": 50.0,
+        "avg_order": 2145000.0
+      },
+      {
+        "entity": "ChiNhanh_Omega",
+        "records": 10,
+        "net_value": 20900000.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "avg_order": 2090000.0
+      },
+      {
+        "entity": "ChiNhanh_Delta",
+        "records": 10,
+        "net_value": 17550000.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "avg_order": 1755000.0
+      },
+      {
+        "entity": "ChiNhanh_Gamma",
+        "records": 10,
+        "net_value": 16400000.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "avg_order": 1640000.0
+      }
+    ],
+    "monthly": [
+      {
+        "ym": "2025-01",
+        "net_value": 8750000.0,
+        "return_value": 0.0,
+        "stockout_pct": 12.5,
+        "count": 8
+      },
+      {
+        "ym": "2025-02",
+        "net_value": 24800000.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "count": 9
+      },
+      {
+        "ym": "2025-03",
+        "net_value": 14850000.0,
+        "return_value": 0.0,
+        "stockout_pct": 22.22,
+        "count": 9
+      },
+      {
+        "ym": "2025-04",
+        "net_value": 8000000.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "count": 8
+      },
+      {
+        "ym": "2025-05",
+        "net_value": 26400000.0,
+        "return_value": 0.0,
+        "stockout_pct": 25.0,
+        "count": 8
+      },
+      {
+        "ym": "2025-06",
+        "net_value": 15300000.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "count": 8
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "ChiNhanh_Beta",
+        "net_value": 21800000.0,
+        "return_value": 0.0,
+        "count": 10,
+        "stockout_pct": 0.0,
+        "share_pct": 22.2
+      },
+      {
+        "name": "ChiNhanh_Alpha",
+        "net_value": 21450000.0,
+        "return_value": 0.0,
+        "count": 10,
+        "stockout_pct": 50.0,
+        "share_pct": 21.9
+      },
+      {
+        "name": "ChiNhanh_Omega",
+        "net_value": 20900000.0,
+        "return_value": 0.0,
+        "count": 10,
+        "stockout_pct": 0.0,
+        "share_pct": 21.3
+      },
+      {
+        "name": "ChiNhanh_Delta",
+        "net_value": 17550000.0,
+        "return_value": 0.0,
+        "count": 10,
+        "stockout_pct": 0.0,
+        "share_pct": 17.9
+      },
+      {
+        "name": "ChiNhanh_Gamma",
+        "net_value": 16400000.0,
+        "return_value": 0.0,
+        "count": 10,
+        "stockout_pct": 0.0,
+        "share_pct": 16.7
+      }
+    ],
+    "kpi_reconciliation": [
+      {
+        "metric": "1. Tổng giá trị thuần",
+        "step3_fmt": "98.10 triệu",
+        "dash_fmt": "98.10 triệu",
+        "diff": 0
+      },
+      {
+        "metric": "2. Tổng bản ghi sạch",
+        "step3_fmt": "50",
+        "dash_fmt": "50",
+        "diff": 0
+      },
+      {
+        "metric": "3. Số đơn vị/thực thể",
+        "step3_fmt": "5",
+        "dash_fmt": "5",
+        "diff": 0
+      },
+      {
+        "metric": "4. Giá trị trả lại/điều chỉnh",
+        "step3_fmt": "0",
+        "dash_fmt": "0",
+        "diff": 0
+      },
+      {
+        "metric": "5. Tỷ lệ Pareto Top 20%",
+        "step3_fmt": "22.2%",
+        "dash_fmt": "22.2%",
+        "diff": 0
+      }
+    ],
+    "trust_badges": [
+      {
+        "label": "Nguồn dữ liệu",
+        "value": "enterprise_50_rows.csv (1 bảng sạch)"
+      },
+      {
+        "label": "Loại trùng & Ngoại lai",
+        "value": "0 trùng · 0 giá ngoại lai"
+      },
+      {
+        "label": "Độ ổn định phân nhóm",
+        "value": "K-Means Silhouette = 0.000"
+      },
+      {
+        "label": "Đối soát Bước 3 vs Dashboard",
+        "value": "5/5 KPI khớp 100% (Sai lệch = 0)"
+      }
+    ]
+  },
+  "step5": {
+    "minto_summary": "KẾT LUẬN ĐIỀU HÀNH CHO BỘ DỮ LIỆU 'enterprise_50_rows.csv':\nSau khi kiểm toán 5 chiều trên 50 bản ghi gốc (1 bảng), dữ liệu sạch ghi nhận tổng giá trị thuần 98.10 triệu (tách bạch giá trị trả lại/điều chỉnh 0). Phân tích Pareto cho thấy Top 20% đơn vị (1/5 branch_name) đóng góp 22.2% tổng giá trị; nhóm dẫn đầu theo branch_name là 'ChiNhanh_Beta' (22.2%). Ưu tiên hành động ngay là chuẩn hóa dữ liệu đầu vào (loại 0 dòng trùng & 0 lỗi đơn giá), bảo vệ nhóm đơn vị Trọng điểm và xử lý điểm nghẽn tồn kho/sự cố tại 'ChiNhanh_Alpha' (50.0%).",
+    "recommendations": [
+      {
+        "priority": 1,
+        "problem": "Tập trung nguồn lực vào Top 20% đơn vị đóng góp 22.2% tổng giá trị",
+        "evidence": "Phân tích Pareto & K-Means (Silhouette = 0.000) trên 5 đơn vị.",
+        "action": "Thiết lập SLA chăm sóc riêng cho Nhóm 1 Trọng điểm và gói kích cầu bán chéo cho Nhóm 2.",
+        "owner": "Giám đốc Kinh doanh / Vận hành",
+        "kpi": "Tăng giá trị thuần Nhóm 1–2 thêm 5%–10%/quý.",
+        "pilot_test": "Thử nghiệm A/B trên 20% đơn vị Nhóm 2 trong 6 tuần."
+      },
+      {
+        "priority": 2,
+        "problem": "Xử lý điểm nóng tồn kho / sự cố (cao nhất tại 'ChiNhanh_Alpha': 50.0%)",
+        "evidence": "Tỷ lệ hết hàng/sự cố trung bình toàn bộ dữ liệu là 10.00%.",
+        "action": "Thiết lập cảnh báo ngưỡng tồn kho an toàn tự động theo tuần cho các đơn vị vượt ngưỡng 5%.",
+        "owner": "Quản lý Chuỗi cung ứng / Kho vận",
+        "kpi": "Giảm tỷ lệ hết hàng dưới 3% trong 60 ngày.",
+        "pilot_test": "Áp dụng cảnh báo sớm tại 3 đơn vị có tỷ lệ cao nhất trước khi nhân rộng."
+      },
+      {
+        "priority": 3,
+        "problem": "Tự động hóa kiểm soát chất lượng dữ liệu đầu vào (0 lỗi phát hiện)",
+        "evidence": "Kiểm toán 5 chiều phát hiện 0 trùng lặp, 0 ngoại lai giá, 0 lệch định dạng ngày.",
+        "action": "Cài đặt cổng kiểm định tự động (Gate) trước khi nạp vào Dashboard điều hành.",
+        "owner": "Đội Dữ liệu & CNTT",
+        "kpi": "Tỷ lệ lỗi dữ liệu đầu vào < 0,5%; sai lệch đối soát = 0.",
+        "pilot_test": "Chạy song song kiểm định tự động trong 4 chu kỳ báo cáo tuần."
+      }
+    ],
+    "flowcharts": [
+      {
+        "id": 1,
+        "title": "Sơ đồ Quy trình Xử lý & Vận hành — enterprise_50_rows.csv",
+        "mermaid": "flowchart LR\n    A[(\"Dữ liệu nguồn\\n1 bảng · 50 dòng\")] --> B[\"Bước 1: Kiểm định Định dạng\\n& Liên kết PK -> FK\"]\n    B --> C[\"Bước 2: Làm sạch 5 Chiều\\nLoại 0 trùng · Sửa 0 ngoại lai\"]\n    C --> D[\"Bước 3: KPI Có Trọng Số,\\nPareto 22% & Phân nhóm K-Means\"]\n    D --> E[\"Bước 4: Dashboard 3 Cấp độ\\n& Mô phỏng What-if\"]\n    D --> F[\"Bước 5: Báo cáo Minto\\n& AI Agent Truy vấn Trực tiếp\"]\n"
+      }
+    ]
+  }
+}

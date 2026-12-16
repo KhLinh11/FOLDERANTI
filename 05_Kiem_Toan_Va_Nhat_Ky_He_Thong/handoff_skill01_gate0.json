@@ -1,0 +1,26 @@
+{
+  "skill_id": "01_data_ingestion_and_cleaning",
+  "version": "2.0.0",
+  "mode": "preset_vnm_da07",
+  "generated_at": "2026-12-16T15:05:55",
+  "geo_threshold_m": 100,
+  "circuit_breaker_pct_internal_config": 3.0,
+  "gate1_pass": true,
+  "gate0_pass": true,
+  "control_totals": {
+    "raw_rows": 3836789,
+    "panel_rows": 1575285,
+    "canonical_outlets": 15003,
+    "merged_duplicate_outlets": 617,
+    "orphan_fk_count": 0,
+    "orders_net_revenue_vnd": 2116346890530.0,
+    "panel_net_revenue_vnd": 2116346890530.0,
+    "net_sales_panel_diff_vnd": 0.0,
+    "visits_diff": 0
+  },
+  "artifacts": {
+    "panel_parquet": "/Users/linhkhanhnguyeenn/Antigravity/DA301-CUOIMON/02_Du_Lieu_Sach_Va_Mo_Hinh/2A_Du_Lieu_Sach_Parquet/outlet_week_panel.parquet",
+    "quarantine_csv": "/Users/linhkhanhnguyeenn/Antigravity/DA301-CUOIMON/05_Kiem_Toan_Va_Nhat_Ky_He_Thong/quarantine_records.csv",
+    "duplicates_csv": "/Users/linhkhanhnguyeenn/Antigravity/DA301-CUOIMON/05_Kiem_Toan_Va_Nhat_Ky_He_Thong/duplicates_log.csv"
+  }
+}

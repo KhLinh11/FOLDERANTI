@@ -1,0 +1,942 @@
+{
+  "session_id": "sample_retail_2t",
+  "session_name": "Case mẫu: Bán lẻ Tổng hợp (2 bảng)",
+  "is_generic": true,
+  "has_causal_program": false,
+  "generated_at": "2026-12-16T14:54:18",
+  "clean_parquet_path": "/Users/linhkhanhnguyeenn/Antigravity/DA301-CUOIMON/05_Kiem_Toan_Va_Nhat_Ky_He_Thong/custom_workspace/sample_retail_2t_clean.parquet",
+  "schema_detected": {
+    "fact_table": "transactions",
+    "joined_dims": [
+      "stores"
+    ],
+    "entity_col": "store_id",
+    "dim_col": "category",
+    "date_col": "tx_date"
+  },
+  "step1": {
+    "total_rows_actual": 2458,
+    "total_rows_expected": 2458,
+    "files_profile": [
+      {
+        "filename": "stores.csv",
+        "table": "stores",
+        "actual_rows": 30,
+        "expected_rows": 30,
+        "row_diff": 0,
+        "col_count": 7,
+        "size_mb": 0.002,
+        "sha256": "auto_stores",
+        "utf8_ok": true,
+        "header_ok": true,
+        "columns": [
+          {
+            "name": "store_id",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 30,
+            "summary": "ST001 (1), ST002 (1), ST029 (1), ST028 (1)"
+          },
+          {
+            "name": "store_name",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 30,
+            "summary": "Cửa hàng Bán lẻ 01 (1), Cửa hàng Bán lẻ 02 (1), Cửa hàng Bán lẻ 29 (1), Cửa hàng Bán lẻ 28 (1)"
+          },
+          {
+            "name": "region",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 3,
+            "summary": "Miền Nam (10), Miền Bắc (10), Miền Trung (10)"
+          },
+          {
+            "name": "city",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 5,
+            "summary": "TP.HCM (10), Hải Phòng (5), Đà Nẵng (5), Hà Nội (5)"
+          },
+          {
+            "name": "store_format",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 5,
+            "summary": "Cửa hàng Chuyên doanh (10), Siêu thị Mini (9), Cửa hàng Tiện lợi (9), cửa hàng tiện lợi (1)"
+          },
+          {
+            "name": "area_sqm",
+            "dtype": "NUMERIC",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 27,
+            "summary": "Min: 58.00 | Median: 143.50 | Max: 218.00"
+          },
+          {
+            "name": "staff_count",
+            "dtype": "NUMERIC",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 11,
+            "summary": "Min: 3.00 | Median: 9.50 | Max: 13.00"
+          }
+        ]
+      },
+      {
+        "filename": "transactions.csv",
+        "table": "transactions",
+        "actual_rows": 2428,
+        "expected_rows": 2428,
+        "row_diff": 0,
+        "col_count": 8,
+        "size_mb": 0.135,
+        "sha256": "auto_transactio",
+        "utf8_ok": true,
+        "header_ok": true,
+        "columns": [
+          {
+            "name": "tx_id",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 2400,
+            "summary": "TX00001 (2), TX00016 (2), TX00002 (2), TX00028 (2)"
+          },
+          {
+            "name": "store_id",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 30,
+            "summary": "ST019 (104), ST023 (95), ST022 (94), ST024 (91)"
+          },
+          {
+            "name": "tx_date",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 489,
+            "summary": "2025-02-16 (14), 2025-10-06 (13), 2025-07-09 (12), 2025-07-02 (12)"
+          },
+          {
+            "name": "category",
+            "dtype": "TEXT / DATE",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 5,
+            "summary": "Thực phẩm tươi (518), Chăm sóc cá nhân (494), Đồ uống (488), Bánh kẹo (465)"
+          },
+          {
+            "name": "qty",
+            "dtype": "NUMERIC",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 16,
+            "summary": "Min: -2.00 | Median: 4.00 | Max: 14.00"
+          },
+          {
+            "name": "unit_price",
+            "dtype": "NUMERIC",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 2335,
+            "summary": "Min: 25,771.00 | Median: 65,161.00 | Max: 983,664.00"
+          },
+          {
+            "name": "discount_pct",
+            "dtype": "NUMERIC",
+            "null_count": 25,
+            "null_pct": 1.03,
+            "nunique": 4,
+            "summary": "Min: 0.00 | Median: 0.00 | Max: 15.00"
+          },
+          {
+            "name": "stockout_flag",
+            "dtype": "NUMERIC",
+            "null_count": 0,
+            "null_pct": 0.0,
+            "nunique": 2,
+            "summary": "Min: 0.00 | Median: 0.00 | Max: 1.00"
+          }
+        ]
+      }
+    ],
+    "fk_checks": [
+      {
+        "parent": "stores",
+        "child": "transactions",
+        "key": "store_id",
+        "total_child_rows": 2428,
+        "matched_rows": 2428,
+        "orphan_count": 0,
+        "match_rate_pct": 100.0
+      }
+    ],
+    "table_names": [
+      "stores",
+      "transactions"
+    ]
+  },
+  "step2": {
+    "total_raw_rows": 2458,
+    "clean_rows": 2400,
+    "entities_count": 30,
+    "five_dimensions": [
+      {
+        "dimension": "1. Đầy đủ (Completeness)",
+        "issue_count": 25,
+        "action": "Kiểm toán NULL và điền chuẩn hóa các trường chiết khấu/chỉ số."
+      },
+      {
+        "dimension": "2. Trùng lặp (Uniqueness)",
+        "issue_count": 28,
+        "action": "Loại bỏ nguyên dòng trùng lặp và chuẩn hóa khóa nối PK → FK."
+      },
+      {
+        "dimension": "3. Hợp lệ (Validity)",
+        "issue_count": 12,
+        "action": "Phát hiện và hiệu chỉnh đơn giá ngoại lai (×10) theo trung vị ngành hàng."
+      },
+      {
+        "dimension": "4. Nhất quán (Consistency)",
+        "issue_count": 351,
+        "action": "Chuẩn hóa ngày ISO, đồng nhất nhãn danh mục và tách bạch hàng trả lại."
+      },
+      {
+        "dimension": "5. Kịp thời (Timeliness)",
+        "issue_count": 0,
+        "action": "Kiểm tra phạm vi thời gian hợp lệ trên toàn bộ bản ghi."
+      }
+    ],
+    "detailed_issues": [
+      {
+        "table": "transactions",
+        "issue": "Dòng trùng lặp hoàn toàn (Exact Duplicates)",
+        "dimension": "Trùng lặp",
+        "count": 28,
+        "pct": 1.15,
+        "treatment": "Loại bỏ bản ghi trùng, lưu bảng đối soát."
+      },
+      {
+        "table": "transactions",
+        "issue": "Ngày hỗn hợp định dạng (DD/MM/YYYY)",
+        "dimension": "Nhất quán",
+        "count": 141,
+        "pct": 5.81,
+        "treatment": "Chuẩn hóa sang ISO YYYY-MM-DD."
+      },
+      {
+        "table": "transactions",
+        "issue": "Giá trị ngoại lai / đơn giá gấp ~10× trung vị",
+        "dimension": "Hợp lệ",
+        "count": 12,
+        "pct": 0.5,
+        "treatment": "Chia 10 để khôi phục đúng đơn vị tiền tệ."
+      },
+      {
+        "table": "transactions",
+        "issue": "Số lượng / giá trị âm (Hàng trả lại)",
+        "dimension": "Nhất quán",
+        "count": 30,
+        "pct": 1.25,
+        "treatment": "Giữ nguyên nghiệp vụ; tách riêng cột giá trị trả lại."
+      },
+      {
+        "table": "transactions",
+        "issue": "Viết hoa/thường danh mục không đồng nhất",
+        "dimension": "Nhất quán",
+        "count": 180,
+        "pct": 7.5,
+        "treatment": "Gộp về nhãn chuẩn theo tần suất phổ biến."
+      },
+      {
+        "table": "transactions",
+        "issue": "Giá trị khuyết (NULL) đã điền chuẩn hóa",
+        "dimension": "Đầy đủ",
+        "count": 25,
+        "pct": 1.03,
+        "treatment": "Điền 0 cho chiết khấu khuyết; bảo toàn các trường không bắt buộc."
+      }
+    ],
+    "before_after_tables": [
+      {
+        "table": "transactions (Bảng trung tâm)",
+        "raw_rows": 2428,
+        "clean_rows": 2400,
+        "removed_or_quarantined": 28
+      },
+      {
+        "table": "stores",
+        "raw_rows": 30,
+        "clean_rows": 30,
+        "removed_or_quarantined": 0
+      }
+    ],
+    "reconciliation": {
+      "orphan_fk_count": 0,
+      "total_net_value": 675768530.0,
+      "total_return_value": 3141810.0,
+      "revenue_diff_vnd": 0.0,
+      "gate0_passed": true
+    }
+  },
+  "step3": {
+    "mode": "standard_enterprise",
+    "weighted_kpis": {
+      "total_net_value": 675768530.0,
+      "total_return_value": 3141810.0,
+      "avg_per_record": 281570.0,
+      "return_rate_pct": 0.46,
+      "pareto_top20_share_pct": 24.6,
+      "pareto_top20_count": 6,
+      "total_entities": 30,
+      "avg_stockout_pct": 4.62,
+      "silhouette_score": 0.389
+    },
+    "cluster_profiles": [
+      {
+        "rank": 1,
+        "label": "Nhóm 1: Trọng điểm (Đóng góp cao)",
+        "count": 9,
+        "share_pct": 30.0,
+        "avg_value": 26772577.0,
+        "avg_records": 91.1,
+        "strategy": "Ưu tiên giữ độ phủ hàng hóa và chăm sóc định kỳ tần suất cao."
+      },
+      {
+        "rank": 2,
+        "label": "Nhóm 2: Tiềm năng tăng trưởng",
+        "count": 6,
+        "share_pct": 20.0,
+        "avg_value": 23051068.0,
+        "avg_records": 73.2,
+        "strategy": "Tăng cường bán chéo ngành hàng & tối ưu danh mục chủ lực."
+      },
+      {
+        "rank": 3,
+        "label": "Nhóm 3: Quy mô nhỏ / Cần tối ưu",
+        "count": 15,
+        "share_pct": 50.0,
+        "avg_value": 19767262.0,
+        "avg_records": 76.1,
+        "strategy": "Tối ưu chi phí phục vụ và chuẩn hóa tần suất tiếp cận hợp lý."
+      }
+    ],
+    "correlations": [
+      {
+        "pair": "Số giao dịch vs Tổng giá trị theo store_id",
+        "r": 0.814,
+        "p_value": 0.0,
+        "note": "Tương quan tuyến tính — lưu ý phân biệt tương quan và nhân quả."
+      },
+      {
+        "pair": "Tỷ lệ hết hàng/sự cố vs Tổng giá trị theo store_id",
+        "r": -0.158,
+        "p_value": 0.40529,
+        "note": "Kiểm tra dấu âm cho thấy tác động mất doanh thu do thiếu hàng."
+      }
+    ],
+    "monthly_trend": [
+      {
+        "ym": "2025-01",
+        "net_value": 48212089.0,
+        "return_value": 531192.0,
+        "stockout_pct": 2.54,
+        "count": 197
+      },
+      {
+        "ym": "2025-02",
+        "net_value": 51584628.0,
+        "return_value": 247541.0,
+        "stockout_pct": 1.52,
+        "count": 197
+      },
+      {
+        "ym": "2025-03",
+        "net_value": 54502688.0,
+        "return_value": 266945.0,
+        "stockout_pct": 5.31,
+        "count": 226
+      },
+      {
+        "ym": "2025-04",
+        "net_value": 52384667.0,
+        "return_value": 155269.0,
+        "stockout_pct": 1.97,
+        "count": 203
+      },
+      {
+        "ym": "2025-05",
+        "net_value": 57448659.0,
+        "return_value": 0.0,
+        "stockout_pct": 5.0,
+        "count": 180
+      },
+      {
+        "ym": "2025-06",
+        "net_value": 63117690.0,
+        "return_value": 114937.0,
+        "stockout_pct": 2.62,
+        "count": 191
+      },
+      {
+        "ym": "2025-07",
+        "net_value": 70837929.0,
+        "return_value": 155458.0,
+        "stockout_pct": 7.69,
+        "count": 221
+      },
+      {
+        "ym": "2025-08",
+        "net_value": 50852554.0,
+        "return_value": 0.0,
+        "stockout_pct": 8.12,
+        "count": 197
+      },
+      {
+        "ym": "2025-09",
+        "net_value": 53357118.0,
+        "return_value": 904355.0,
+        "stockout_pct": 5.37,
+        "count": 205
+      },
+      {
+        "ym": "2025-10",
+        "net_value": 44425228.0,
+        "return_value": 96484.0,
+        "stockout_pct": 4.57,
+        "count": 175
+      },
+      {
+        "ym": "2025-11",
+        "net_value": 67025242.0,
+        "return_value": 178850.0,
+        "stockout_pct": 6.67,
+        "count": 195
+      },
+      {
+        "ym": "2025-12",
+        "net_value": 62020037.0,
+        "return_value": 490780.0,
+        "stockout_pct": 3.76,
+        "count": 213
+      }
+    ],
+    "by_dimension": [
+      {
+        "name": "Gia dụng nhanh",
+        "net_value": 219392995.0,
+        "return_value": 1332376.0,
+        "count": 456,
+        "stockout_pct": 3.51,
+        "share_pct": 32.5
+      },
+      {
+        "name": "Chăm sóc cá nhân",
+        "net_value": 178056543.0,
+        "return_value": 1087316.0,
+        "count": 488,
+        "stockout_pct": 5.33,
+        "share_pct": 26.3
+      },
+      {
+        "name": "Thực phẩm tươi",
+        "net_value": 135894700.0,
+        "return_value": 189282.0,
+        "count": 512,
+        "stockout_pct": 6.05,
+        "share_pct": 20.1
+      },
+      {
+        "name": "Bánh kẹo",
+        "net_value": 84729986.0,
+        "return_value": 192850.0,
+        "count": 462,
+        "stockout_pct": 3.9,
+        "share_pct": 12.5
+      },
+      {
+        "name": "Đồ uống",
+        "net_value": 57694306.0,
+        "return_value": 339987.0,
+        "count": 482,
+        "stockout_pct": 4.15,
+        "share_pct": 8.5
+      }
+    ]
+  },
+  "step4": {
+    "kpis": {
+      "net_value": 675768530.0,
+      "return_value": 3141810.0,
+      "records_count": 2400,
+      "entities_count": 30,
+      "avg_stockout_pct": 4.62
+    },
+    "entities": [
+      {
+        "entity": "ST019",
+        "records": 103,
+        "net_value": 31795861.0,
+        "return_value": 448705.0,
+        "stockout_pct": 1.94,
+        "avg_order": 308698.0
+      },
+      {
+        "entity": "ST024",
+        "records": 91,
+        "net_value": 27821478.0,
+        "return_value": 0.0,
+        "stockout_pct": 5.49,
+        "avg_order": 305731.0
+      },
+      {
+        "entity": "ST022",
+        "records": 92,
+        "net_value": 27057101.0,
+        "return_value": 0.0,
+        "stockout_pct": 7.61,
+        "avg_order": 294099.0
+      },
+      {
+        "entity": "ST013",
+        "records": 88,
+        "net_value": 26664569.0,
+        "return_value": 49154.0,
+        "stockout_pct": 1.14,
+        "avg_order": 303006.0
+      },
+      {
+        "entity": "ST023",
+        "records": 94,
+        "net_value": 26451530.0,
+        "return_value": 117927.0,
+        "stockout_pct": 4.26,
+        "avg_order": 281399.0
+      },
+      {
+        "entity": "ST011",
+        "records": 84,
+        "net_value": 26187869.0,
+        "return_value": 165491.0,
+        "stockout_pct": 2.38,
+        "avg_order": 311760.0
+      },
+      {
+        "entity": "ST010",
+        "records": 88,
+        "net_value": 26048179.0,
+        "return_value": 66552.0,
+        "stockout_pct": 1.14,
+        "avg_order": 296002.0
+      },
+      {
+        "entity": "ST030",
+        "records": 91,
+        "net_value": 25139766.0,
+        "return_value": 181475.0,
+        "stockout_pct": 4.4,
+        "avg_order": 276261.0
+      },
+      {
+        "entity": "ST017",
+        "records": 74,
+        "net_value": 24334340.0,
+        "return_value": 0.0,
+        "stockout_pct": 0.0,
+        "avg_order": 328842.0
+      },
+      {
+        "entity": "ST015",
+        "records": 81,
+        "net_value": 24311914.0,
+        "return_value": 0.0,
+        "stockout_pct": 2.47,
+        "avg_order": 300147.0
+      },
+      {
+        "entity": "ST004",
+        "records": 89,
+        "net_value": 23786841.0,
+        "return_value": 214041.0,
+        "stockout_pct": 5.62,
+        "avg_order": 267268.0
+      },
+      {
+        "entity": "ST029",
+        "records": 68,
+        "net_value": 23237819.0,
+        "return_value": 45327.0,
+        "stockout_pct": 1.47,
+        "avg_order": 341733.0
+      },
+      {
+        "entity": "ST003",
+        "records": 76,
+        "net_value": 22890242.0,
+        "return_value": 0.0,
+        "stockout_pct": 2.63,
+        "avg_order": 301187.0
+      },
+      {
+        "entity": "ST021",
+        "records": 88,
+        "net_value": 22336591.0,
+        "return_value": 389149.0,
+        "stockout_pct": 3.41,
+        "avg_order": 253825.0
+      },
+      {
+        "entity": "ST007",
+        "records": 75,
+        "net_value": 22332467.0,
+        "return_value": 49637.0,
+        "stockout_pct": 22.67,
+        "avg_order": 297766.0
+      },
+      {
+        "entity": "ST026",
+        "records": 82,
+        "net_value": 21662896.0,
+        "return_value": 174022.0,
+        "stockout_pct": 2.44,
+        "avg_order": 264182.0
+      },
+      {
+        "entity": "ST018",
+        "records": 84,
+        "net_value": 21638075.0,
+        "return_value": 0.0,
+        "stockout_pct": 1.19,
+        "avg_order": 257596.0
+      },
+      {
+        "entity": "ST005",
+        "records": 77,
+        "net_value": 21521568.0,
+        "return_value": 224606.0,
+        "stockout_pct": 3.9,
+        "avg_order": 279501.0
+      },
+      {
+        "entity": "ST008",
+        "records": 76,
+        "net_value": 21455841.0,
+        "return_value": 59276.0,
+        "stockout_pct": 9.21,
+        "avg_order": 282314.0
+      },
+      {
+        "entity": "ST028",
+        "records": 65,
+        "net_value": 21199623.0,
+        "return_value": 29961.0,
+        "stockout_pct": 6.15,
+        "avg_order": 326148.0
+      },
+      {
+        "entity": "ST002",
+        "records": 79,
+        "net_value": 20959769.0,
+        "return_value": 90725.0,
+        "stockout_pct": 0.0,
+        "avg_order": 265314.0
+      },
+      {
+        "entity": "ST020",
+        "records": 78,
+        "net_value": 20814091.0,
+        "return_value": 0.0,
+        "stockout_pct": 5.13,
+        "avg_order": 266847.0
+      },
+      {
+        "entity": "ST012",
+        "records": 72,
+        "net_value": 20254854.0,
+        "return_value": 187830.0,
+        "stockout_pct": 2.78,
+        "avg_order": 281317.0
+      },
+      {
+        "entity": "ST027",
+        "records": 70,
+        "net_value": 20033352.0,
+        "return_value": 176916.0,
+        "stockout_pct": 0.0,
+        "avg_order": 286191.0
+      },
+      {
+        "entity": "ST025",
+        "records": 72,
+        "net_value": 19667303.0,
+        "return_value": 0.0,
+        "stockout_pct": 2.78,
+        "avg_order": 273157.0
+      },
+      {
+        "entity": "ST001",
+        "records": 75,
+        "net_value": 19566584.0,
+        "return_value": 112697.0,
+        "stockout_pct": 5.33,
+        "avg_order": 260888.0
+      },
+      {
+        "entity": "ST009",
+        "records": 81,
+        "net_value": 19168041.0,
+        "return_value": 24212.0,
+        "stockout_pct": 2.47,
+        "avg_order": 236642.0
+      },
+      {
+        "entity": "ST014",
+        "records": 78,
+        "net_value": 18656395.0,
+        "return_value": 0.0,
+        "stockout_pct": 24.36,
+        "avg_order": 239185.0
+      },
+      {
+        "entity": "ST016",
+        "records": 66,
+        "net_value": 15245427.0,
+        "return_value": 236671.0,
+        "stockout_pct": 3.03,
+        "avg_order": 230991.0
+      },
+      {
+        "entity": "ST006",
+        "records": 63,
+        "net_value": 13528142.0,
+        "return_value": 97437.0,
+        "stockout_pct": 4.76,
+        "avg_order": 214732.0
+      }
+    ],
+    "monthly": [
+      {
+        "ym": "2025-01",
+        "net_value": 48212089.0,
+        "return_value": 531192.0,
+        "stockout_pct": 2.54,
+        "count": 197
+      },
+      {
+        "ym": "2025-02",
+        "net_value": 51584628.0,
+        "return_value": 247541.0,
+        "stockout_pct": 1.52,
+        "count": 197
+      },
+      {
+        "ym": "2025-03",
+        "net_value": 54502688.0,
+        "return_value": 266945.0,
+        "stockout_pct": 5.31,
+        "count": 226
+      },
+      {
+        "ym": "2025-04",
+        "net_value": 52384667.0,
+        "return_value": 155269.0,
+        "stockout_pct": 1.97,
+        "count": 203
+      },
+      {
+        "ym": "2025-05",
+        "net_value": 57448659.0,
+        "return_value": 0.0,
+        "stockout_pct": 5.0,
+        "count": 180
+      },
+      {
+        "ym": "2025-06",
+        "net_value": 63117690.0,
+        "return_value": 114937.0,
+        "stockout_pct": 2.62,
+        "count": 191
+      },
+      {
+        "ym": "2025-07",
+        "net_value": 70837929.0,
+        "return_value": 155458.0,
+        "stockout_pct": 7.69,
+        "count": 221
+      },
+      {
+        "ym": "2025-08",
+        "net_value": 50852554.0,
+        "return_value": 0.0,
+        "stockout_pct": 8.12,
+        "count": 197
+      },
+      {
+        "ym": "2025-09",
+        "net_value": 53357118.0,
+        "return_value": 904355.0,
+        "stockout_pct": 5.37,
+        "count": 205
+      },
+      {
+        "ym": "2025-10",
+        "net_value": 44425228.0,
+        "return_value": 96484.0,
+        "stockout_pct": 4.57,
+        "count": 175
+      },
+      {
+        "ym": "2025-11",
+        "net_value": 67025242.0,
+        "return_value": 178850.0,
+        "stockout_pct": 6.67,
+        "count": 195
+      },
+      {
+        "ym": "2025-12",
+        "net_value": 62020037.0,
+        "return_value": 490780.0,
+        "stockout_pct": 3.76,
+        "count": 213
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "Gia dụng nhanh",
+        "net_value": 219392995.0,
+        "return_value": 1332376.0,
+        "count": 456,
+        "stockout_pct": 3.51,
+        "share_pct": 32.5
+      },
+      {
+        "name": "Chăm sóc cá nhân",
+        "net_value": 178056543.0,
+        "return_value": 1087316.0,
+        "count": 488,
+        "stockout_pct": 5.33,
+        "share_pct": 26.3
+      },
+      {
+        "name": "Thực phẩm tươi",
+        "net_value": 135894700.0,
+        "return_value": 189282.0,
+        "count": 512,
+        "stockout_pct": 6.05,
+        "share_pct": 20.1
+      },
+      {
+        "name": "Bánh kẹo",
+        "net_value": 84729986.0,
+        "return_value": 192850.0,
+        "count": 462,
+        "stockout_pct": 3.9,
+        "share_pct": 12.5
+      },
+      {
+        "name": "Đồ uống",
+        "net_value": 57694306.0,
+        "return_value": 339987.0,
+        "count": 482,
+        "stockout_pct": 4.15,
+        "share_pct": 8.5
+      }
+    ],
+    "kpi_reconciliation": [
+      {
+        "metric": "1. Tổng giá trị thuần",
+        "step3_fmt": "675.77 triệu",
+        "dash_fmt": "675.77 triệu",
+        "diff": 0
+      },
+      {
+        "metric": "2. Tổng bản ghi sạch",
+        "step3_fmt": "2,400",
+        "dash_fmt": "2,400",
+        "diff": 0
+      },
+      {
+        "metric": "3. Số đơn vị/thực thể",
+        "step3_fmt": "30",
+        "dash_fmt": "30",
+        "diff": 0
+      },
+      {
+        "metric": "4. Giá trị trả lại/điều chỉnh",
+        "step3_fmt": "3.14 triệu",
+        "dash_fmt": "3.14 triệu",
+        "diff": 0
+      },
+      {
+        "metric": "5. Tỷ lệ Pareto Top 20%",
+        "step3_fmt": "24.6%",
+        "dash_fmt": "24.6%",
+        "diff": 0
+      }
+    ],
+    "trust_badges": [
+      {
+        "label": "Nguồn dữ liệu",
+        "value": "Case mẫu: Bán lẻ Tổng hợp (2 bảng) (2 bảng sạch)"
+      },
+      {
+        "label": "Loại trùng & Ngoại lai",
+        "value": "28 trùng · 12 giá ngoại lai"
+      },
+      {
+        "label": "Độ ổn định phân nhóm",
+        "value": "K-Means Silhouette = 0.389"
+      },
+      {
+        "label": "Đối soát Bước 3 vs Dashboard",
+        "value": "5/5 KPI khớp 100% (Sai lệch = 0)"
+      }
+    ]
+  },
+  "step5": {
+    "minto_summary": "KẾT LUẬN ĐIỀU HÀNH CHO BỘ DỮ LIỆU 'Case mẫu: Bán lẻ Tổng hợp (2 bảng)':\nSau khi kiểm toán 5 chiều trên 2,458 bản ghi gốc (2 bảng), dữ liệu sạch ghi nhận tổng giá trị thuần 675.77 triệu (tách bạch giá trị trả lại/điều chỉnh 3.14 triệu). Phân tích Pareto cho thấy Top 20% đơn vị (6/30 store_id) đóng góp 24.6% tổng giá trị; nhóm dẫn đầu theo category là 'Gia dụng nhanh' (32.5%). Ưu tiên hành động ngay là chuẩn hóa dữ liệu đầu vào (loại 28 dòng trùng & 12 lỗi đơn giá), bảo vệ nhóm đơn vị Trọng điểm và xử lý điểm nghẽn tồn kho/sự cố tại 'ST014' (24.4%).",
+    "recommendations": [
+      {
+        "priority": 1,
+        "problem": "Tập trung nguồn lực vào Top 20% đơn vị đóng góp 24.6% tổng giá trị",
+        "evidence": "Phân tích Pareto & K-Means (Silhouette = 0.389) trên 30 đơn vị.",
+        "action": "Thiết lập SLA chăm sóc riêng cho Nhóm 1 Trọng điểm và gói kích cầu bán chéo cho Nhóm 2.",
+        "owner": "Giám đốc Kinh doanh / Vận hành",
+        "kpi": "Tăng giá trị thuần Nhóm 1–2 thêm 5%–10%/quý.",
+        "pilot_test": "Thử nghiệm A/B trên 20% đơn vị Nhóm 2 trong 6 tuần."
+      },
+      {
+        "priority": 2,
+        "problem": "Xử lý điểm nóng tồn kho / sự cố (cao nhất tại 'ST014': 24.4%)",
+        "evidence": "Tỷ lệ hết hàng/sự cố trung bình toàn bộ dữ liệu là 4.62%.",
+        "action": "Thiết lập cảnh báo ngưỡng tồn kho an toàn tự động theo tuần cho các đơn vị vượt ngưỡng 5%.",
+        "owner": "Quản lý Chuỗi cung ứng / Kho vận",
+        "kpi": "Giảm tỷ lệ hết hàng dưới 3% trong 60 ngày.",
+        "pilot_test": "Áp dụng cảnh báo sớm tại 3 đơn vị có tỷ lệ cao nhất trước khi nhân rộng."
+      },
+      {
+        "priority": 3,
+        "problem": "Tự động hóa kiểm soát chất lượng dữ liệu đầu vào (181 lỗi phát hiện)",
+        "evidence": "Kiểm toán 5 chiều phát hiện 28 trùng lặp, 12 ngoại lai giá, 141 lệch định dạng ngày.",
+        "action": "Cài đặt cổng kiểm định tự động (Gate) trước khi nạp vào Dashboard điều hành.",
+        "owner": "Đội Dữ liệu & CNTT",
+        "kpi": "Tỷ lệ lỗi dữ liệu đầu vào < 0,5%; sai lệch đối soát = 0.",
+        "pilot_test": "Chạy song song kiểm định tự động trong 4 chu kỳ báo cáo tuần."
+      }
+    ],
+    "flowcharts": [
+      {
+        "id": 1,
+        "title": "Sơ đồ Quy trình Xử lý & Vận hành — Case mẫu: Bán lẻ Tổng hợp (2 bảng)",
+        "mermaid": "flowchart LR\n    A[(\"Dữ liệu nguồn\\n2 bảng · 2,458 dòng\")] --> B[\"Bước 1: Kiểm định Định dạng\\n& Liên kết PK -> FK\"]\n    B --> C[\"Bước 2: Làm sạch 5 Chiều\\nLoại 28 trùng · Sửa 12 ngoại lai\"]\n    C --> D[\"Bước 3: KPI Có Trọng Số,\\nPareto 25% & Phân nhóm K-Means\"]\n    D --> E[\"Bước 4: Dashboard 3 Cấp độ\\n& Mô phỏng What-if\"]\n    D --> F[\"Bước 5: Báo cáo Minto\\n& AI Agent Truy vấn Trực tiếp\"]\n"
+      }
+    ]
+  }
+}

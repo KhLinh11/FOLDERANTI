@@ -1,0 +1,18 @@
+{
+  "skill_id": "03_causal_and_segmentation_lab",
+  "version": "2.0.0",
+  "generated_at": "2026-12-16T14:03:02",
+  "gate3_pass": true,
+  "max_smd_after": 0.0459,
+  "placebo_p_value": 0.26391,
+  "bootstrap_ari": 0.9918,
+  "artifacts": [
+    "did_results_tp02.csv",
+    "did_results_tp01.csv",
+    "d2_smd_table.csv",
+    "d3_placebo.csv",
+    "outlet_segments.csv",
+    "d5_visit_curve.csv",
+    "d6_route_simulation.csv"
+  ]
+}

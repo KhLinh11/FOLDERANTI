@@ -1,0 +1,8 @@
+tx_id,branch_id,tx_date,category,qty,unit_price,discount_pct,stockout_flag
+T1,BR01,2025-01-10,Điện máy,2,5000000,5,0
+T1,BR01,2025-01-10,Điện máy,2,5000000,5,0
+T2,BR02,15/02/2025,Gia dụng,4,1200000,0,0
+T3,BR03,2025-03-05,Điện máy,-1,5000000,0,0
+T4,BR04,2025-04-12,Gia dụng,3,12000000,0,1
+T5,BR05,2025-05-20,Phụ kiện,10,350000,10,0
+T6,BR06,2025-06-18,Phụ kiện,6,350000,0,1
